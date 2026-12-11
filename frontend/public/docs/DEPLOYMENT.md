@@ -3,7 +3,7 @@
 ## Vercel deployment
 
 The public observation dashboard is hosted at https://immortal-rat.vercel.app.
-It includes the complete Rat7M video, the licensed rig, timestamped head/spine
+It includes the complete Rat7M video, the licensed rig, timestamped body/head/limb 3D
 motion labels, verified project charts and a read-only server-side IBM reader.
 IBM refresh runs on demand and caches reads for 30 seconds. It never submits a
 job. It only displays newly completed six-setting jobs tagged

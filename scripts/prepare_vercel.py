@@ -31,6 +31,18 @@ def main():
         video_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
     if video_hash != manifest['sha256']:
         raise ValueError('Video checksum mismatch')
+    motion_path=ROOT/'frontend/public/research/motion3d/manifest.json'
+    if motion_path.exists():
+        motion=json.loads(motion_path.read_text())
+        if motion['video_sha256']!=video_hash or motion['fps']!=30:
+            raise ValueError('3D motion/video provenance mismatch')
+        for part in motion['parts']:
+            if Path(part['file']).name!=part['file']:
+                raise ValueError('Unsafe 3D motion path')
+            with (motion_path.parent/part['file']).open('rb') as stream:
+                digest=hashlib.file_digest(stream,'sha256').hexdigest()
+            if digest!=part['sha256']:
+                raise ValueError('3D motion checksum mismatch')
     (public / 'media').mkdir(exist_ok=True)
     if manifest.get('media'):
         (public/'media/observation').mkdir(exist_ok=True)

@@ -17,7 +17,7 @@ quantum state cloning, or a quantum computational advantage.
 | Capability | Public Vercel observatory | Full FastAPI + PostgreSQL + worker |
 |---|---|---|
 | Prerecorded Rat7M video and licensed rig | Available | Available after media reproduction |
-| Head/spine synchronization | Published labels, with gaps | Matching reference/imported pose |
+| Body, head and limb synchronization | Published 3D markers, with gaps | Same reference; imported 2D poses supported |
 | Session and playback after refresh | Shared persistent epoch | Same clock contract |
 | IBM connection / project telemetry | Server-only, read-only SDK | Read-only connector and worker |
 | Clone cohorts / lineage / audit bundles | Requires connected HTTPS runtime | Implemented and tested |
@@ -84,13 +84,19 @@ and capture rates are preserved in `models/rat7m-video-provenance.json`.
 The feed is QRAT / ARENA-06. Each recording day stays in original frame order,
 and its boundary is identified by the session label. Seekable media parts load
 successively, and the full program wraps to its beginning. Refreshes use the
-shared program phase. Published HeadF/SpineF/SpineM/SpineL measurements are
-projected through each session's Camera6 calibration at frame index / 30 seconds,
-then offset by its program start. The viewer samples labels at 10 Hz and
-interpolates short intervals. Missing markers and uncovered times stay untracked.
-Paws and tail are not measured by this adapter. Artist-rig depth and anatomy
-remain estimates. Source rights, hashes and attribution are in
-[ASSETS.md](docs/ASSETS.md) and `models/`.
+shared program phase. The digital rat now fits 18 published 3D surface markers
+on its head, spine, shoulders, elbows, distal arms, hips, knees and shins at the
+video's 30 Hz clock. Root height, upright posture, head orientation and four limb
+chains follow the measured 3D data. Missing points remain missing; missing torso
+frames retain the last fitted pose. There is no generated walk or idle loop.
+
+MATCH uses the original camera intrinsics/extrinsics and source-image aspect;
+turn it off to orbit the model. MARKERS displays the measured points and links.
+The artist mesh is fitted to surface markers; it is not a scan of this rat.
+Anatomical joint centres, paw tips/fingers and tail shape remain estimates.
+Optical lens distortion is not applied to the matched render. Pixel-perfect
+appearance and unmeasured movements are not claimed. Source rights, hashes and
+attribution are in [ASSETS.md](docs/ASSETS.md) and `models/`.
 
 The elapsed session and playback phase use `models/observatory.json`, not page
 mount time. `/api/observatory` supplies server time; the browser uses a monotonic
@@ -136,6 +142,7 @@ downloads):
 ```sh
 python scripts/reproduce_rat7m.py
 python scripts/prepare_rat7m_pose.py
+python scripts/prepare_rat7m_3d.py
 ```
 
 The checksum-verified long video stays in `.data/`; it is served separately from

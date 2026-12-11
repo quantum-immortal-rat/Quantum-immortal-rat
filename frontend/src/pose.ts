@@ -1,5 +1,6 @@
 export type Landmark={x:number;y:number;confidence:number;interpolated?:boolean}|null;
-export type Frame={time:number;landmarks:Record<string,Landmark>};
+export type WorldPoint={x:number;y:number;z:number;confidence:number;interpolated?:boolean};
+export type Frame={time:number;landmarks:Record<string,Landmark>;world?:Record<string,WorldPoint|null>};
 export type PoseSequence={schema:string;coordinate_system:'normalized_image';depth_source:string;provenance:Record<string,unknown>;frames:Frame[]};
 export function validatePose(value:unknown):PoseSequence{
  const p=value as PoseSequence;
@@ -26,6 +27,12 @@ export function samplePose(p:PoseSequence|null,t:number,maxGap=.25):Frame|null{
 }
 export function visible(f:Frame|null,name:string,threshold=.5){const p=f?.landmarks[name];return p&&p.confidence>=threshold?p:null;}
 export function bodyTransform(frame:Frame|null,arena=1.2){
+ if(frame?.world){
+  const l=frame.world.hip_left,r=frame.world.hip_right;
+  const body=frame.world.spine_mid||frame.world.spine_rear||(l&&r?{x:(l.x+r.x)/2,y:(l.y+r.y)/2,z:(l.z+r.z)/2}:null);
+  const head=frame.world.head_front||frame.world.spine_front;
+  if(body)return {x:body.x,y:body.y,z:body.z,heading:head?Math.atan2(head.x-body.x,head.z-body.z):0,hasHeading:!!head};
+ }
  const body=visible(frame,'body_center')||visible(frame,'spine_mid')||visible(frame,'spine')||visible(frame,'tail_base');
  const nose=visible(frame,'nose')||visible(frame,'head')||visible(frame,'spine_front');
  if(!body)return null;

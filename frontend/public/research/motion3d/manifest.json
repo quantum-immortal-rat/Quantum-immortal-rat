@@ -1,0 +1,374 @@
+{
+  "schema": "immortal.motion3d/v1",
+  "encoding": "float32-le",
+  "coordinate_system": "world_metres_y_up",
+  "video_sha256": "de85ff86094b5b8824d8d4f239d86978c9a66ffd85a1b2a59cf74925a453309f",
+  "markers": [
+    "head_front",
+    "head_back",
+    "head_left",
+    "spine_front",
+    "spine_mid",
+    "spine_rear",
+    "hip_left",
+    "hip_right",
+    "shoulder_left",
+    "shoulder_right",
+    "elbow_left",
+    "elbow_right",
+    "arm_left",
+    "arm_right",
+    "knee_left",
+    "knee_right",
+    "shin_left",
+    "shin_right"
+  ],
+  "stride": 55,
+  "fps": 30,
+  "missing": "NaN",
+  "torso_length_m": 0.0894901469777279,
+  "coordinate_transform": "Source millimetres (x,y,z) -> metres (x,z,-y). No floor-plane calibration is added.",
+  "license": "CC BY 4.0",
+  "attribution": "Marshall, J. D.; Aldarondo, D.; Wang, W.; Olveczky, B. P.; Dunn, T. (2021). Rat 7M Videos Subject 5 - Days 1 and 2. Figshare. CC BY 4.0.",
+  "sources": [
+    {
+      "name": "mocap-s5-d1.mat",
+      "download_url": "https://ndownloader.figshare.com/files/26379277",
+      "computed_md5": "eb1570de8ed1fb96156a5a6f44c0eb44",
+      "subject": 5,
+      "day": 1,
+      "start_seconds": 0,
+      "samples": 228547
+    },
+    {
+      "name": "mocap-s5-d2.mat",
+      "download_url": "https://ndownloader.figshare.com/files/26379280",
+      "computed_md5": "70c9961be463f4800456bc277d161c91",
+      "subject": 5,
+      "day": 2,
+      "start_seconds": 7829.8000000000075,
+      "samples": 207972
+    }
+  ],
+  "cameras": [
+    {
+      "day": 1,
+      "start_seconds": 0,
+      "duration_seconds": 7829.8000000000075,
+      "width": 1328,
+      "height": 1048,
+      "intrinsic": [
+        [
+          3071.5685599865938,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3053.6131613830844,
+          0.0
+        ],
+        [
+          1762.417026971895,
+          193.1612369527328,
+          1.0
+        ]
+      ],
+      "rotation": [
+        [
+          -0.9177725757543457,
+          0.013830186697886819,
+          -0.39686550004898963
+        ],
+        [
+          0.36780823033811855,
+          0.4063580653129723,
+          -0.8364151053458082
+        ],
+        [
+          0.1497017197255076,
+          -0.9136092428883367,
+          -0.3780311447754348
+        ]
+      ],
+      "translation_mm": [
+        -664.0374747657646,
+        297.83655876437126,
+        1692.5325656958057
+      ],
+      "radial_distortion": [
+        -0.35980511982571745,
+        0.27327713459970165
+      ],
+      "tangential_distortion": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "start_seconds": 7829.8000000000075,
+      "duration_seconds": 7215.166666666672,
+      "width": 1328,
+      "height": 1048,
+      "intrinsic": [
+        [
+          3071.5685599865938,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3053.6131613830844,
+          0.0
+        ],
+        [
+          1762.417026971895,
+          193.1612369527328,
+          1.0
+        ]
+      ],
+      "rotation": [
+        [
+          -0.9328564032135322,
+          0.01201681712291816,
+          -0.3600479510978307
+        ],
+        [
+          0.3575862692823878,
+          0.152166329568406,
+          -0.9213997331052264
+        ],
+        [
+          0.043714883097350755,
+          -0.9882818445422912,
+          -0.14624638369502121
+        ]
+      ],
+      "translation_mm": [
+        -580.4615432033229,
+        324.80825858614287,
+        1644.307916686834
+      ],
+      "radial_distortion": [
+        -0.35980511982571745,
+        0.27327713459970165
+      ],
+      "tangential_distortion": [
+        0,
+        0
+      ]
+    }
+  ],
+  "scope": "Measured surface markers, not anatomical joint centres. Paw tips, fingers and tail are unmeasured; mesh fitting estimates these.",
+  "parts": [
+    {
+      "file": "motion-000.bin",
+      "start_seconds": 0.0,
+      "duration_seconds": 608.332,
+      "frames": 17645,
+      "bytes": 3881900,
+      "sha256": "26c51236affe789e10220c98971ef67f4726d16edcb9017a0f802dfebe6749a1"
+    },
+    {
+      "file": "motion-001.bin",
+      "start_seconds": 608.332,
+      "duration_seconds": 599.9986,
+      "frames": 17230,
+      "bytes": 3790600,
+      "sha256": "0e11f4e672f51120b9a05d06ff780671af7ae38f881ee7e39e94b3c31a404e8a"
+    },
+    {
+      "file": "motion-002.bin",
+      "start_seconds": 1208.3306,
+      "duration_seconds": 599.9985999999999,
+      "frames": 17994,
+      "bytes": 3958680,
+      "sha256": "d41f9458e36f6d6a84fde40c657e90650ecc26f6cb924366ac54392c33f31f0a"
+    },
+    {
+      "file": "motion-003.bin",
+      "start_seconds": 1808.3292,
+      "duration_seconds": 599.9988000000001,
+      "frames": 17999,
+      "bytes": 3959780,
+      "sha256": "ce4586b999b432d759c1f60cb919e615e5793e96377493d03010c9332a0f2516"
+    },
+    {
+      "file": "motion-004.bin",
+      "start_seconds": 2408.328,
+      "duration_seconds": 599.9985999999999,
+      "frames": 17071,
+      "bytes": 3755620,
+      "sha256": "abf9007454ff3736d0fe118bc67a5e7665ca5a33d223f21b52bf7a1f1b6301ec"
+    },
+    {
+      "file": "motion-005.bin",
+      "start_seconds": 3008.3266,
+      "duration_seconds": 599.9986000000004,
+      "frames": 17547,
+      "bytes": 3860340,
+      "sha256": "a451631317da726c9e96be288532b78db0cda2a95c1475ff04cdaaf98c668290"
+    },
+    {
+      "file": "motion-006.bin",
+      "start_seconds": 3608.3252,
+      "duration_seconds": 599.9983999999995,
+      "frames": 18000,
+      "bytes": 3960000,
+      "sha256": "8e580cb0dd7efc59e5a1c31b9c05eb96aa499f0f14e22fa75e8450542df23a1e"
+    },
+    {
+      "file": "motion-007.bin",
+      "start_seconds": 4208.3236,
+      "duration_seconds": 599.9988000000003,
+      "frames": 16659,
+      "bytes": 3664980,
+      "sha256": "2e922288ef03e97260cc52e5a1cdc05026b159ad8d35adb40aec863d496780ab"
+    },
+    {
+      "file": "motion-008.bin",
+      "start_seconds": 4808.3224,
+      "duration_seconds": 599.9985999999999,
+      "frames": 18000,
+      "bytes": 3960000,
+      "sha256": "fec01d4b09e17e25003295aabe36fc8504d544120e653a4744d9075573fbb879"
+    },
+    {
+      "file": "motion-009.bin",
+      "start_seconds": 5408.321,
+      "duration_seconds": 599.9985999999999,
+      "frames": 17994,
+      "bytes": 3958680,
+      "sha256": "822dc1184706cda0cab252f679a0c50fbc7602349959752e8488ffe2d92a3634"
+    },
+    {
+      "file": "motion-010.bin",
+      "start_seconds": 6008.3196,
+      "duration_seconds": 599.9988000000003,
+      "frames": 16856,
+      "bytes": 3708320,
+      "sha256": "c138a99d993f9c69c78737f5004233b6b890429e3402b219f449b01b56c62281"
+    },
+    {
+      "file": "motion-011.bin",
+      "start_seconds": 6608.3184,
+      "duration_seconds": 599.9985999999999,
+      "frames": 18000,
+      "bytes": 3960000,
+      "sha256": "311938bd1fa0eeb333707b09f22a96a6b78cbdf4818287e752169788eb8c6fec"
+    },
+    {
+      "file": "motion-012.bin",
+      "start_seconds": 7208.317,
+      "duration_seconds": 599.9985999999999,
+      "frames": 17552,
+      "bytes": 3861440,
+      "sha256": "1d1bfc98a58cd10247f80dad8b044d315db939e1ea178e9360901d36bf3c6ffc"
+    },
+    {
+      "file": "motion-013.bin",
+      "start_seconds": 7808.3156,
+      "duration_seconds": 596.4652000000006,
+      "frames": 17231,
+      "bytes": 3790820,
+      "sha256": "063cee876df1f3f1eed4a1a83350ea10a8298f6c22deb38446982657c62e39a6"
+    },
+    {
+      "file": "motion-014.bin",
+      "start_seconds": 8404.7808,
+      "duration_seconds": 599.9984000000004,
+      "frames": 16599,
+      "bytes": 3651780,
+      "sha256": "a6dc3ada6833e9d4f4a844cfdb36d26152669b12046058c56a3cd3569029cd52"
+    },
+    {
+      "file": "motion-015.bin",
+      "start_seconds": 9004.7792,
+      "duration_seconds": 599.9987999999994,
+      "frames": 18000,
+      "bytes": 3960000,
+      "sha256": "b469815edf1c076e29890b47712a6462c307d5f7de947e405374716e5e61e3f1"
+    },
+    {
+      "file": "motion-016.bin",
+      "start_seconds": 9604.778,
+      "duration_seconds": 599.998599999999,
+      "frames": 16704,
+      "bytes": 3674880,
+      "sha256": "b9ca5d1d353f72625461c7399d07ad9af3bdda9ace90757dffcb4b74f1005244"
+    },
+    {
+      "file": "motion-017.bin",
+      "start_seconds": 10204.7766,
+      "duration_seconds": 599.9986000000008,
+      "frames": 17998,
+      "bytes": 3959560,
+      "sha256": "edad1009c4441a621286ae77310ae9eb091cd1d045cc5b4ae8a294ff976243a8"
+    },
+    {
+      "file": "motion-018.bin",
+      "start_seconds": 10804.7752,
+      "duration_seconds": 599.9987999999994,
+      "frames": 17993,
+      "bytes": 3958460,
+      "sha256": "82ba83fa9e155e1d5afdd9564833051f9919852ab86dbecfc5b8e9172a44a659"
+    },
+    {
+      "file": "motion-019.bin",
+      "start_seconds": 11404.774,
+      "duration_seconds": 599.9986000000008,
+      "frames": 16819,
+      "bytes": 3700180,
+      "sha256": "068579c89d745cb7100b6b888270f85633661cb85264a49d5d8448e5a7dcc6d3"
+    },
+    {
+      "file": "motion-020.bin",
+      "start_seconds": 12004.7726,
+      "duration_seconds": 599.998599999999,
+      "frames": 17993,
+      "bytes": 3958460,
+      "sha256": "97e9d22098551f1b1c67657d8ea793fe8663fc28516bb7778cd1eb02336e8487"
+    },
+    {
+      "file": "motion-021.bin",
+      "start_seconds": 12604.7712,
+      "duration_seconds": 599.9984000000004,
+      "frames": 17973,
+      "bytes": 3954060,
+      "sha256": "daaa6e966d0f8c33a5db945f43a03fd9488fd7050b3163d94a2536bbdb268502"
+    },
+    {
+      "file": "motion-022.bin",
+      "start_seconds": 13204.7696,
+      "duration_seconds": 599.9988000000012,
+      "frames": 17997,
+      "bytes": 3959340,
+      "sha256": "20b184bdc661f33dab7ea5f3d156b617f37d2486538d3eb88f4ff4d512581799"
+    },
+    {
+      "file": "motion-023.bin",
+      "start_seconds": 13804.7684,
+      "duration_seconds": 599.998599999999,
+      "frames": 16644,
+      "bytes": 3661680,
+      "sha256": "533bfcd110060cf13af91274f2299d0a9b2a8a3b94dcac401500105b7e0fad4e"
+    },
+    {
+      "file": "motion-024.bin",
+      "start_seconds": 14404.767,
+      "duration_seconds": 599.9986000000008,
+      "frames": 16021,
+      "bytes": 3524620,
+      "sha256": "f6c9a4f8900bbb716a62fadc8582b41fbc1b4b2bf803faf9e31074b57b518745"
+    },
+    {
+      "file": "motion-025.bin",
+      "start_seconds": 15004.7656,
+      "duration_seconds": 40.16659999999865,
+      "frames": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

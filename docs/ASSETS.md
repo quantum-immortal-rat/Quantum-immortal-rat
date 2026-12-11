@@ -97,8 +97,23 @@ it is not one uninterrupted experimental session. The camera label identifies
 SESSION 01 or 02. The animal wears motion-capture markers.
 
 Reproduce source discovery, checksums, session timeline and video with
-`python scripts/prepare_long_observation.py`, then prepare matching head/spine
-measurements with `python scripts/prepare_rat7m_pose.py`. The simpler
+`python scripts/prepare_long_observation.py`, then prepare matching 2D compatibility measurements with
+`python scripts/prepare_rat7m_pose.py` and measured 3D motion with
+`python scripts/prepare_rat7m_3d.py`. The simpler
 `python scripts/reproduce_rat7m.py` re-encodes the pinned manifest's segments.
 The full recording and delivery parts remain in ignored `.data/` locally; only
 checksum-verified playback parts are staged as public Vercel media assets. No visitor video-upload option is presented.
+
+## Measured 3D motion
+
+`research/motion3d/manifest.json` identifies the original published mocap files,
+their MD5 hashes, the exact coordinate conversion, camera calibration and each
+binary part's SHA-256. There are 436,519 unique video-frame-aligned samples of
+18 markers. These include torso/head and both arm/leg chains. Marker gaps remain
+NaN. This export is CC BY 4.0, with attribution and original source downloads in
+the manifest. Small real low-torso/upright test examples retain that attribution.
+
+The displayed rig is fitted, not anatomically calibrated or scanned. Surface
+markers do not supply exact joint centres, paw tips/fingers, or a measured tail.
+Terminal paw and tail geometry is explicitly estimated. The original rat's fur,
+body proportions and every visible detail are not reconstructed by this asset.

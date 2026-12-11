@@ -4,3 +4,5 @@
 .hero p,.dataset-note,.runtime-grid p,.record-details p,.modal p{font-size:16px}.panel-note,.observation-note{font-size:14px}.realm-footer,.stat-label,.runtime-label{font-size:12px}.hero-tags span{font-size:12px}.realm-head{min-height:71px}.brand small{font-size:12px;letter-spacing:1.4px}@media(max-width:600px){.brand small{font-size:10px}.hero-tags span{font-size:10px}.hero p,.dataset-note,.runtime-grid p,.record-details p{font-size:16px}.panel-title h2{font-size:18px}.panel-title{flex-wrap:wrap}.realm-footer{flex-wrap:wrap}.header-right{gap:8px}.operator-button{font-size:10px}.stat-card strong{font-size:27px}.stat-card strong small{font-size:10px}}
 
 .ibm-connection-strip{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 18px;background:#132119;border:1px solid #355340;border-radius:5px;font:12px var(--mono);color:#a9c6b2;margin:0 0 20px}.ibm-connection-strip>span:first-child{display:flex;align-items:center;gap:8px}.ibm-connection-strip>span:nth-child(2){font:13px var(--mono);color:#7f9e8a;flex:1;min-width:220px}.ibm-connection-strip time{font-size:11px;color:#759581}
+
+.realm-head{flex-wrap:wrap;gap:8px}.render-tabs{flex-wrap:wrap}
