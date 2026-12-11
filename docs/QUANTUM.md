@@ -84,12 +84,13 @@ python -m quantum.dashboard_sync --submit-once (1024 shots per circuit, maximum
 Bell/CHSH stream is never consumed as independent behavioral entropy.
 
 The browser polls /api/telemetry every 30 seconds. Only this project's six-setting
-hardware experiments are displayed. Before the first completed experiment, charts
-are empty. No third-party reference experiment is bundled or substituted.
+hardware experiments are displayed. A completed QRAT experiment is bundled as
+the saved verified record. No third-party reference data is substituted.
 The Vercel adapter retrieves results directly with server-only production Secrets;
 the native connector can publish to an optional authenticated Worker deployment.
 Connection timestamps disclose staleness. SDK failures retain the last verified
-project record in the current reader/browser; they never synthesize outcomes.
+project record in the function package and browser cache; they never synthesize
+outcomes. Actual results and retention behavior are documented in EXPERIMENTS.md.
 
 See CLONING.md for branch snapshots, exact decision replay and raw-measurement
 provenance verification. These operations branch classical model state; they do

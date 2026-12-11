@@ -9,12 +9,20 @@ import time
 from urllib.parse import parse_qs, urlsplit
 from pathlib import Path
 
-from quantum.telemetry_record import normalize
+from quantum.telemetry_record import normalize, validate_record
 
 TAG = 'IMMORTAL-RAT-TELEMETRY-v1'
 _lock = threading.Lock()
 _cached = None
 _expires = 0
+SNAPSHOT=Path(__file__).resolve().parents[1]/'config/telemetry-latest.json'
+
+
+def saved_record():
+    try:
+        return validate_record(json.loads(SNAPSHOT.read_text(encoding='utf-8')))
+    except (OSError,ValueError,KeyError,TypeError):
+        return None
 
 
 def telemetry():
@@ -25,7 +33,7 @@ def telemetry():
         status = {'connected': False, 'state': 'credentials-required',
                   'checked_at': datetime.now(timezone.utc).isoformat(),
                   'message': 'Server-side IBM credentials are required.'}
-        latest = _cached.get('latest') if _cached else None
+        latest = (_cached.get('latest') if _cached else None) or saved_record()
         key = os.environ.get('IMMORTAL_IBM_API_KEY', '')
         instance = os.environ.get('IMMORTAL_IBM_INSTANCE', '')
         if key and instance:

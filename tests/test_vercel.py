@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import hashlib
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -55,3 +56,46 @@ def test_connected_reader_filters_rat_jobs_without_submitting(monkeypatch):
     assert calls[0]['job_tags'] == ['IMMORTAL-RAT-TELEMETRY-v1']
     module.telemetry()
     assert len(calls) == 1  # Repeated visitors share a bounded read cache.
+
+
+def snapshot_fixture(tmp_path):
+    source=Path(__file__).parent/'fixtures/telemetry.json'
+    e=json.loads(source.read_text());e['project_id']='quantum-immortal-rat'
+    raw=json.dumps(e,separators=(',',':'))
+    record={'experiment':e,'raw':raw,'hash':hashlib.sha256(raw.encode()).hexdigest()}
+    path=tmp_path/'snapshot.json';path.write_text(json.dumps(record))
+    return path,record
+
+
+def test_cold_start_without_credentials_retains_saved_measurements(tmp_path,monkeypatch):
+    monkeypatch.delenv('IMMORTAL_IBM_API_KEY',raising=False)
+    monkeypatch.delenv('IMMORTAL_IBM_INSTANCE',raising=False)
+    path,record=snapshot_fixture(tmp_path)
+    for _ in range(2):  # Separate module lifetimes simulate separate cold starts.
+        module=adapter();monkeypatch.setattr(module,'SNAPSHOT',path)
+        data=module.telemetry()
+        assert data['latest']['hash']==record['hash']
+        assert data['status']['connected'] is False
+
+
+def test_cold_start_during_ibm_outage_uses_durable_snapshot(tmp_path,monkeypatch):
+    import qiskit_ibm_runtime
+    path,record=snapshot_fixture(tmp_path)
+    monkeypatch.setenv('IMMORTAL_IBM_API_KEY','test-private-key')
+    monkeypatch.setenv('IMMORTAL_IBM_INSTANCE','test-instance')
+    def offline(**kwargs):raise ConnectionError('test-private-key')
+    monkeypatch.setattr(qiskit_ibm_runtime,'QiskitRuntimeService',offline)
+    module=adapter();monkeypatch.setattr(module,'SNAPSHOT',path)
+    result=module.telemetry()
+    assert result['latest']['hash']==record['hash']
+    assert result['status']['state']=='connection-error'
+    assert 'test-private-key' not in json.dumps(result)
+
+
+def test_corrupted_snapshot_never_becomes_displayed_data(tmp_path,monkeypatch):
+    monkeypatch.delenv('IMMORTAL_IBM_API_KEY',raising=False)
+    path,record=snapshot_fixture(tmp_path)
+    record['raw']=record['raw'].replace('TEST-FIXTURE-NOT-HARDWARE','tampered')
+    path.write_text(json.dumps(record))
+    module=adapter();monkeypatch.setattr(module,'SNAPSHOT',path)
+    assert module.telemetry()['latest'] is None

@@ -19,7 +19,7 @@ def main():
     public.mkdir(exist_ok=True)
     # Explicit allowlist: no .env, local database, logs or publisher tokens.
     for name in ['index.html', 'assets', 'docs', 'downloads', 'models',
-                 'provenance', 'research']:
+                 'provenance', 'research', 'quantum']:
         source = ROOT / 'dist' / name
         if source.is_dir():
             shutil.copytree(source, public / name, dirs_exist_ok=True)
@@ -40,6 +40,9 @@ def main():
     (target / 'quantum').mkdir(exist_ok=True)
     (target / 'config').mkdir(exist_ok=True)
     shutil.copy2(ROOT / 'models/observatory.json', target / 'config/observatory.json')
+    from quantum.telemetry_record import validate_record
+    record=validate_record(json.loads((ROOT/'frontend/public/quantum/latest.json').read_text(encoding='utf-8')))
+    (target/'config/telemetry-latest.json').write_text(json.dumps(record,separators=(',',':')),encoding='utf-8')
     for name in ['__init__.py', 'telemetry_record.py']:
         shutil.copy2(ROOT / 'quantum' / name, target / 'quantum' / name)
     (target / '.python-version').write_text('3.12\n')

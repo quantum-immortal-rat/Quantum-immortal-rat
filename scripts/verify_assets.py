@@ -2,6 +2,9 @@ import json
 from pathlib import Path
 from verification.hashing import file_hash
 root=Path(__file__).resolve().parents[1]
+from quantum.telemetry_record import validate_record
+record=validate_record(json.loads((root/'frontend/public/quantum/latest.json').read_text(encoding='utf-8')))
+print('VERIFIED saved QRAT hardware record',record['experiment']['hardware_job_id'],record['hash'])
 for name,asset in [('rat-provenance.json','frontend/public/models/rat.glb'),('research-video-provenance.json','frontend/public/research/rat-session.mp4')]:
     manifest=json.loads((root/'models'/name).read_text(encoding='utf-8'))
     assert file_hash(root/asset)==manifest['sha256'],asset

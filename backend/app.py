@@ -81,7 +81,7 @@ def create_app(settings=None,database=None):
                 rat=Specimen(name='RAT-001',state={});s.add(rat);s.flush()
                 append_event(s,rat,'created',{'name':rat.name,'source':'new specimen; no trained behavior attached'})
         yield
-    app=FastAPI(title='Quantum Immortal Rat ($QRAT)',version='0.2.0',lifespan=lifespan,
+    app=FastAPI(title='Quantum Immortal Rat ($QRAT)',version='0.2.1',lifespan=lifespan,
                 description='Computational behavior preservation. No consciousness-transfer, biological immortality, or quantum-advantage claim.')
     app.state.settings=settings;app.state.database=database
     app.add_middleware(CORSMiddleware,allow_origins=settings.allowed_origins,allow_methods=['GET','POST','PUT'],allow_headers=['Authorization','Content-Type'])
@@ -147,13 +147,17 @@ def create_app(settings=None,database=None):
         def read(name):
             path=settings.storage/name
             return json.loads(path.read_text()) if path.exists() else None
-        return {'latest':read('dashboard-latest.json'),'status':read('dashboard-status.json') or {'connected':False,'state':'credentials-required','message':'Enter the IBM key in the local masked setup window.'}}
+        from quantum.telemetry_record import validate_record
+        latest=read('dashboard-latest.json')
+        if not latest:
+            snapshot=project_root/'frontend/public/quantum/latest.json'
+            if snapshot.exists():latest=validate_record(json.loads(snapshot.read_text(encoding='utf-8')))
+        return {'latest':latest,'status':read('dashboard-status.json') or {'connected':False,'state':'credentials-required','message':'Saved QRAT measurements retained. Configure IBM credentials for refresh.'}}
 
     @app.get('/api/telemetry/raw')
     def dashboard_raw():
-        path=settings.storage/'dashboard-latest.json'
-        if not path.exists():raise HTTPException(404,'No completed rat telemetry yet')
-        data=json.loads(path.read_text())
+        data=dashboard_telemetry()['latest']
+        if not data:raise HTTPException(404,'No completed rat telemetry yet')
         return Response(data['raw'],media_type='application/json',headers={'X-Content-SHA256':data['hash'],'Cache-Control':'no-store'})
 
     @app.post('/api/specimens',dependencies=[Depends(authorized)],status_code=201)

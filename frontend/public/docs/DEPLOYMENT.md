@@ -27,8 +27,9 @@ vercel deploy --prod --yes --cwd .data\vercel-release
 The staging script uses an explicit public-file allowlist and checksum-verifies
 the video. `.vercelignore` excludes environment files. Python 3.12 and a slim
 Qiskit SDK function serve `/api/health`, `/api/telemetry` and
-`/api/telemetry/raw`. The raw endpoint returns 404 until a rat experiment exists;
-the chart area remains empty until a project experiment completes.
+`/api/telemetry/raw`. A verified QRAT record is bundled into the browser and
+function package. The raw endpoint retains it through cold starts and outages;
+live refreshes replace it only after passing integrity validation.
 
 Persistent specimen operations (learning, cloning, independent behavior and
 hardware-batch submission) still require the full FastAPI service, PostgreSQL,

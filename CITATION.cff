@@ -4,6 +4,6 @@ title: "Quantum Immortal Rat ($QRAT)"
 authors:
   - name: "Quantum Immortal Rat contributors"
 type: software
-version: 0.2.0
+version: 0.2.1
 license: MIT
 abstract: "A computational laboratory for measured rat motion, conditional classical branches, finite IBM hardware measurement consumption and offline audit replay."

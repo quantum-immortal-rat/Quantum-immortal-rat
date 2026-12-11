@@ -3,7 +3,8 @@
 A reproducible laboratory for timestamped rat motion, conditional behavioral
 models, and auditable classical branches sampled with IBM quantum measurements.
 
-**Observatory:** https://immortal-rat.vercel.app  
+**Observatory:** https://immortal-rat.vercel.app
+
 **Source:** https://github.com/quantum-immortal-rat/Quantum-immortal-rat
 
 The preserved object is a computational state: a measured motion history,
@@ -25,8 +26,9 @@ quantum state cloning, or a quantum computational advantage.
 
 The public deployment does not host PostgreSQL, model training or the persistent
 specimen worker. `/api/health` exposes those capabilities explicitly. No trained
-checkpoint or completed project telemetry is prefilled. Empty charts mean no
-completed project experiment; no unrelated reference results are substituted.
+checkpoint is prefilled. A verified QRAT hardware experiment is bundled so its
+charts survive refreshes, cold starts and IBM outages. See the actual results in
+[EXPERIMENTS.md](docs/EXPERIMENTS.md). No unrelated reference data is substituted.
 
 ## Architecture
 
