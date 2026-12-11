@@ -18,7 +18,7 @@ def main():
         shutil.rmtree(resolved)
     public.mkdir(exist_ok=True)
     # Explicit allowlist: no .env, local database, logs or publisher tokens.
-    for name in ['index.html', 'assets', 'docs', 'downloads', 'models',
+    for name in ['index.html', 'favicon-qrat.png', 'assets', 'docs', 'downloads', 'models',
                  'provenance', 'research', 'quantum']:
         source = ROOT / 'dist' / name
         if source.is_dir():
