@@ -1,0 +1,47 @@
+{
+  "title": "Behavior in a late training session of an adolescent rat.",
+  "article_title": "Dorsal striatum coding for the timely execution of action sequences",
+  "article_authors": [
+    "Maria Cecilia Martinez",
+    "Camila Lidia Zold",
+    "Marcos Antonio Coletti",
+    "Mario Gustavo Murer",
+    "Mariano Andr\u00e9s Belluscio"
+  ],
+  "article_doi": "10.7554/eLife.74929",
+  "article_url": "https://elifesciences.org/articles/74929",
+  "article_xml_url": "https://cdn.elifesciences.org/articles/74929/elife-74929-v1.xml",
+  "video_url": "https://cdn.elifesciences.org/articles/74929/elife-74929-video1.mp4",
+  "local_file": "frontend/public/research/rat-session.mp4",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_evidence": "The article XML specifies CC BY 4.0 in article-meta/permissions/license. Video 1 is article media with no separate restrictive credit line. Some brain-map panels have separate CC BY-NC terms; they are not included here.",
+  "species": "Long-Evans laboratory rat; article Methods describes male rats; Video 1 caption specifies adolescent.",
+  "prerecorded": true,
+  "pose_landmarks_supplied": false,
+  "tracking_status": "No pose data supplied or fabricated; offline pose inference and validation required.",
+  "bytes": 10550375,
+  "sha256": "487a1beead000d77ee83fc466afdb3ec583700e3dc2397c5cc2cd9d69b96f4af",
+  "attribution": "Maria Cecilia Martinez; Camila Lidia Zold; Marcos Antonio Coletti; Mario Gustavo Murer; Mariano Andr\u00e9s Belluscio. Dorsal striatum coding for the timely execution of action sequences. eLife (2022), Video 1, DOI:10.7554/eLife.74929. CC BY 4.0.",
+  "modifications": "Original MP4 downloaded unchanged.",
+  "video_metadata": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "frame_count": 1590,
+    "duration_seconds": 53.0,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_present": true
+  },
+  "manual_visual_inspection": {
+    "inspected_timestamps_seconds": [
+      0,
+      15,
+      30
+    ],
+    "camera": "Overhead/oblique laboratory chamber view with visible walls, floor, and operant apparatus; black pillarbox margins. No calibration supplied.",
+    "observations": "A black-and-white rat is visible near the left chamber wall. Tether/head-mounted apparatus and bright markers are visible. At 0 and 15 seconds, the head/front body are substantially obscured by chamber apparatus; at 30 seconds the rat turns near the left wall.",
+    "tracking_limitations": "The full body, individual paws, and complete tail are not consistently visible in the inspected frames. This clip is suitable as authentic prerecorded footage, not evidence that all requested landmarks can be tracked. Do not fabricate absent coordinates or claim validated 3D reconstruction."
+  }
+}

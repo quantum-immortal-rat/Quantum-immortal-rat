@@ -1,0 +1,99 @@
+"""Project the published S4/D1 Camera6 mocap onto the curated recording.
+
+No tracker or invented gait is used. The published labels cover only part of
+the recording; missing markers and uncovered time remain missing.
+"""
+import hashlib
+import json
+from pathlib import Path
+
+import cv2
+import numpy as np
+import requests
+from scipy.io import loadmat
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = 'https://ndownloader.figshare.com/files/26379283'
+MD5 = '75edbcad6b96506c9d587841dfb602b7'
+MAPPING = {'HeadF': 'head', 'SpineF': 'spine_front',
+           'SpineM': 'spine_mid', 'SpineL': 'spine_rear'}
+
+
+def project(points, camera):
+    """MATLAB uses row-vector extrinsics and a transposed intrinsic matrix."""
+    xyz = points @ camera['rotationMatrix'] + camera['translationVector']
+    xy = xyz[:, :2] / xyz[:, 2:]
+    r2 = (xy ** 2).sum(axis=1)
+    k1, k2 = camera['RadialDistortion']
+    p1, p2 = camera['TangentialDistortion']
+    x, y = xy[:, 0].copy(), xy[:, 1].copy()
+    xy *= (1 + k1 * r2 + k2 * r2 ** 2)[:, None]
+    xy[:, 0] += 2 * p1 * x * y + p2 * (r2 + 2 * x ** 2)
+    xy[:, 1] += p1 * (r2 + 2 * y ** 2) + 2 * p2 * x * y
+    pixels = np.c_[xy, np.ones(len(xy))] @ camera['IntrinsicMatrix']
+    pixels[xyz[:, 2] <= 0] = np.nan
+    return pixels[:, :2]
+
+
+def main():
+    manifest = json.loads((ROOT / 'models/rat7m-video-provenance.json').read_text())
+    video = ROOT / '.data/rat7m-session.mp4'
+    if hashlib.sha256(video.read_bytes()).hexdigest() != manifest['sha256']:
+        raise ValueError('Curated video checksum mismatch')
+    source = ROOT / '.data/rat7m/mocap-s4-d1.mat'
+    source.parent.mkdir(parents=True, exist_ok=True)
+    if not source.exists():
+        response = requests.get(URL, timeout=45)
+        response.raise_for_status()
+        source.write_bytes(response.content)
+    if hashlib.md5(source.read_bytes()).hexdigest() != MD5:
+        raise ValueError('Published mocap checksum mismatch')
+    data = loadmat(source, simplify_cells=True)
+    camera = data['cameras']['Camera6']
+    native = ROOT / '.data/rat7m' / manifest['segments'][0]['name']
+    capture = cv2.VideoCapture(str(native))
+    width, height = capture.get(cv2.CAP_PROP_FRAME_WIDTH), capture.get(cv2.CAP_PROP_FRAME_HEIGHT)
+    capture.release()
+    if width <= 0 or height <= 0:
+        raise ValueError('Native Camera6 segment is required to normalize calibration')
+    projected = {target: project(data['mocap'][name], camera) / [width, height]
+                 for name, target in MAPPING.items()}
+    frames = []
+    # Keep at most one label per 30 Hz output frame. Retain the actual native
+    # timestamp, including source gaps; never stretch labels over the video.
+    last_bucket = -1
+    for i, native_frame in enumerate(camera['frame']):
+        time = float(native_frame) / manifest['native_fps']
+        bucket = int(time * manifest['output_fps'])
+        if bucket == last_bucket:
+            continue
+        last_bucket = bucket
+        landmarks = {}
+        for name, points in projected.items():
+            x, y = points[i]
+            landmarks[name] = ({'x': round(float(x), 6), 'y': round(float(y), 6),
+                                'confidence': 1} if np.isfinite([x, y]).all()
+                               and 0 <= x <= 1 and 0 <= y <= 1 else None)
+        frames.append({'time': round(time, 6), 'landmarks': landmarks})
+    pose = {'schema': 'immortal.pose/v1', 'coordinate_system': 'normalized_image',
+            'depth_source': 'not-measured', 'provenance': {
+                'method': 'Published Rat7M motion capture projected through Camera6 calibration',
+                'video_sha256': manifest['sha256'],
+                'source_url': 'https://figshare.com/articles/dataset/13739233/1',
+                'source_download_url': URL, 'source_md5': MD5,
+                'license': 'CC BY 4.0',
+                'attribution': manifest['attribution'],
+                'camera': 6, 'native_width': width, 'native_height': height,
+                'confidence_meaning': '1 = finite published marker, not a detector probability',
+                'scope': 'Head and spine markers only. No nose, paws or tail labels. '
+                         'Coverage ends at about 499.4 seconds; other times remain untracked.'},
+            'frames': frames}
+    from vision.schema import PoseSequence
+    PoseSequence.model_validate(pose)
+    output = ROOT / 'frontend/public/research/rat7m.pose.json'
+    output.write_text(json.dumps(pose, separators=(',', ':'), allow_nan=False), encoding='utf-8')
+    print(f'Prepared {len(frames)} measured frames; {frames[0]["time"]:.2f}–{frames[-1]["time"]:.2f}s')
+
+
+if __name__ == '__main__':
+    main()

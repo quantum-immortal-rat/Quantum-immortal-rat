@@ -1,0 +1,39 @@
+name: reproducibility-and-integrity
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm}
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: {POSTGRES_DB: immortal_test, POSTGRES_USER: immortal_test, POSTGRES_PASSWORD: ephemeral-ci-only}
+        ports: ['5432:5432']
+        options: --health-cmd="pg_isready -U immortal_test -d immortal_test" --health-interval=5s --health-timeout=5s --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install '.[dev,learning,quantum]'
+      - name: Initial PostgreSQL migration
+        run: alembic upgrade head
+        env:
+          IMMORTAL_DATABASE_URL: postgresql+psycopg://immortal_test:ephemeral-ci-only@localhost:5432/immortal_test
+      - run: pytest
+      - name: PostgreSQL transactions and API checks
+        run: pytest tests/test_api.py
+        env:
+          IMMORTAL_TEST_DATABASE_URL: postgresql+psycopg://immortal_test:ephemeral-ci-only@localhost:5432/immortal_test
+      - name: Validate real asset checksums
+        run: python scripts/verify_assets.py

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "excludeFiles": "public/**"
+    }
+  },
+  "rewrites": [
+    {"source": "/api/observatory", "destination": "/api/index?route=observatory"},
+    {"source": "/api/health", "destination": "/api/index?route=health"},
+    {"source": "/api/telemetry/raw", "destination": "/api/index?route=raw"},
+    {"source": "/api/telemetry", "destination": "/api/index?route=telemetry"},
+    {"source": "/api/:path*", "destination": "/api/index?route=runtime"}
+  ],
+  "headers": [
+    {"source": "/research/rat7m.pose.json", "headers": [{"key": "Cache-Control", "value": "public, max-age=300"}]},
+    {"source": "/media/rat-session.mp4", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400"}]}
+  ]
+}

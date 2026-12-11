@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.data
+.tools
+node_modules
+frontend/node_modules
+dist
+__pycache__
+.pytest_cache
+*.zip
+*.tar.gz

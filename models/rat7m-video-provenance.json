@@ -1,0 +1,228 @@
+{
+  "title": "Rat7M Subject 4 Day 1 ? continuous laboratory observation",
+  "source_doi": "10.6084/m9.figshare.13767502.v1",
+  "source_url": "https://figshare.com/articles/dataset/Rat_7M_Videos_Subject_4_-_Day_1/13767502/1",
+  "license": "CC BY 4.0",
+  "license_evidence": "Versioned DOI metadata from DataCite confirms CC BY 4.0; Figshare API license field currently null.",
+  "rights": [
+    {
+      "rights": "Creative Commons Attribution 4.0 International",
+      "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "schemeUri": "https://spdx.org/licenses/",
+      "rightsIdentifier": "cc-by-4.0",
+      "rightsIdentifierScheme": "SPDX"
+    }
+  ],
+  "attribution": "Marshall, J. D.; Aldarondo, D.; Wang, W.; Olveczky, B. P.; Dunn, T. (2021). Rat 7M Videos Subject 4 - Day 1. Figshare. CC BY 4.0.",
+  "camera": 6,
+  "native_fps": 120,
+  "output_fps": 30,
+  "width": 768,
+  "height": 606,
+  "duration_seconds": 959.5,
+  "sha256": "d54a3b9d80e6ae99c1e74d23e8d23ace10f9e62cda83dbcc51255f71a117e077",
+  "bytes": 13555843,
+  "modifications": "33 consecutive native camera-6 segments joined in frame-index order; transcoded to 30 fps H.264, width 768 pixels, no audio, original temporal rate. No segment repeated or slowed.",
+  "prerecorded": true,
+  "scope": "Marker-based laboratory motion-capture dataset with a single rat. Suitable observational context for behavioral reconstruction; not the eLife animal and not proof of synchronized tracking or quantum effects.",
+  "segments": [
+    {
+      "name": "s4-d1-camera6-0.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388556",
+      "size": 6926543,
+      "computed_md5": "17370aa684f36da015684e8516ac4a54"
+    },
+    {
+      "name": "s4-d1-camera6-3500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388553",
+      "size": 3489879,
+      "computed_md5": "47c085c495297fca72b53917ac91e1fa"
+    },
+    {
+      "name": "s4-d1-camera6-7000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388550",
+      "size": 3325227,
+      "computed_md5": "adadad29018f9d229d29491455969057"
+    },
+    {
+      "name": "s4-d1-camera6-10500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388547",
+      "size": 5476799,
+      "computed_md5": "3b8085188976b1013b3388078ca9129d"
+    },
+    {
+      "name": "s4-d1-camera6-14000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388544",
+      "size": 7252591,
+      "computed_md5": "bfbf8f981837ac68f3df4daffd92ccd7"
+    },
+    {
+      "name": "s4-d1-camera6-17500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388541",
+      "size": 6811327,
+      "computed_md5": "6e0b6145a3c1c2604813a2c3063c16a6"
+    },
+    {
+      "name": "s4-d1-camera6-21000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388538",
+      "size": 6634510,
+      "computed_md5": "e9ee6fc7adc4d7dc85c0b6f063a1b9c0"
+    },
+    {
+      "name": "s4-d1-camera6-24500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388535",
+      "size": 6168882,
+      "computed_md5": "4e58d5917602018f7c083e9c961f3e7e"
+    },
+    {
+      "name": "s4-d1-camera6-28000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388532",
+      "size": 4750875,
+      "computed_md5": "dcf89495b40f439cabc246fca074bf5a"
+    },
+    {
+      "name": "s4-d1-camera6-31500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388529",
+      "size": 3079149,
+      "computed_md5": "693aa6b2d715e66a79eb7996284341ba"
+    },
+    {
+      "name": "s4-d1-camera6-35000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388526",
+      "size": 2861033,
+      "computed_md5": "7095031ca07e47afefa0caeaba1ba04e"
+    },
+    {
+      "name": "s4-d1-camera6-38500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388523",
+      "size": 2857602,
+      "computed_md5": "da286548fc5690b688e311a601ee274e"
+    },
+    {
+      "name": "s4-d1-camera6-42000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388520",
+      "size": 2861195,
+      "computed_md5": "b09dfcea6d49fa227858905831b2bc0f"
+    },
+    {
+      "name": "s4-d1-camera6-45500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388517",
+      "size": 2806842,
+      "computed_md5": "72de1559396c64fc3226f9e440e34e7a"
+    },
+    {
+      "name": "s4-d1-camera6-49000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388514",
+      "size": 2856247,
+      "computed_md5": "f56d153051d37793dab85df831c73a76"
+    },
+    {
+      "name": "s4-d1-camera6-52500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388511",
+      "size": 2819346,
+      "computed_md5": "eedb6c1a3b5b13a0dfbb52ec95a5863f"
+    },
+    {
+      "name": "s4-d1-camera6-56000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388508",
+      "size": 2856290,
+      "computed_md5": "72602f52023c0fe558cbc393622e8269"
+    },
+    {
+      "name": "s4-d1-camera6-59500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388505",
+      "size": 3462404,
+      "computed_md5": "57f8441dde34b7902a25f3a6d89ff676"
+    },
+    {
+      "name": "s4-d1-camera6-63000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388502",
+      "size": 3026261,
+      "computed_md5": "1c1ea3212e5f32d5ce26a4c02ef10978"
+    },
+    {
+      "name": "s4-d1-camera6-66500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388499",
+      "size": 2850055,
+      "computed_md5": "251fd0796b756d06b681e43c8b81d95c"
+    },
+    {
+      "name": "s4-d1-camera6-70000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388496",
+      "size": 2853364,
+      "computed_md5": "22afa297133c9321940ec1a5bfbe7b3d"
+    },
+    {
+      "name": "s4-d1-camera6-73500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388493",
+      "size": 2822419,
+      "computed_md5": "5c0ee37cd3b299c9e1750c0b32d9332f"
+    },
+    {
+      "name": "s4-d1-camera6-77000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388490",
+      "size": 3667547,
+      "computed_md5": "dac348e726b574b30a261cb58b44d1bb"
+    },
+    {
+      "name": "s4-d1-camera6-80500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388487",
+      "size": 4090273,
+      "computed_md5": "de81c184023240bee6751ed105000a05"
+    },
+    {
+      "name": "s4-d1-camera6-84000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388484",
+      "size": 4967999,
+      "computed_md5": "7a7d418bc3ffd3e5437f48b7850fccf9"
+    },
+    {
+      "name": "s4-d1-camera6-87500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388481",
+      "size": 6023156,
+      "computed_md5": "9ec2d1e44a9f5764a5858be4b9742715"
+    },
+    {
+      "name": "s4-d1-camera6-91000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388478",
+      "size": 4048198,
+      "computed_md5": "46ba8872e4419d05c3fdb87126272880"
+    },
+    {
+      "name": "s4-d1-camera6-94500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388475",
+      "size": 1751437,
+      "computed_md5": "5b839b81179bed03ebd7c131642d8e44"
+    },
+    {
+      "name": "s4-d1-camera6-98000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388472",
+      "size": 1423056,
+      "computed_md5": "088f58e985442b09bc2546aa5bd97a4f"
+    },
+    {
+      "name": "s4-d1-camera6-101500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388469",
+      "size": 956931,
+      "computed_md5": "f5197c7d23a9cd41e58dc16d16128c10"
+    },
+    {
+      "name": "s4-d1-camera6-105000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388466",
+      "size": 767457,
+      "computed_md5": "9752db190e80652775a314127528827e"
+    },
+    {
+      "name": "s4-d1-camera6-108500.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388463",
+      "size": 798464,
+      "computed_md5": "d9a8eba252fa098efed0782d17367179"
+    },
+    {
+      "name": "s4-d1-camera6-112000.mp4",
+      "download_url": "https://ndownloader.figshare.com/files/26388460",
+      "size": 907087,
+      "computed_md5": "c9412926562df567896cce345b7c6596"
+    }
+  ]
+}

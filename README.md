@@ -1,0 +1,182 @@
+# Quantum Immortal Rat ($QRAT)
+
+A reproducible laboratory for timestamped rat motion, conditional behavioral
+models, and auditable classical branches sampled with IBM quantum measurements.
+
+**Observatory:** https://immortal-rat.vercel.app
+
+The preserved object is a computational state: a measured motion history,
+model checkpoint, branch lineage, generated decisions and their source records.
+The system does not demonstrate consciousness transfer, biological immortality,
+quantum state cloning, or a quantum computational advantage.
+
+## Runtime capability matrix
+
+| Capability | Public Vercel observatory | Full FastAPI + PostgreSQL + worker |
+|---|---|---|
+| Prerecorded Rat7M video and licensed rig | Available | Available after media reproduction |
+| Head/spine synchronization | Published labels, with gaps | Matching reference/imported pose |
+| Session and playback after refresh | Shared persistent epoch | Same clock contract |
+| IBM connection / project telemetry | Server-only, read-only SDK | Read-only connector and worker |
+| Clone cohorts / lineage / audit bundles | Requires connected HTTPS runtime | Implemented and tested |
+| Conditional learned behavior | Requires trained checkpoint | Worker training from reviewed labels |
+| Hardware-sampled branch decisions | Requires connected runtime | Finite Hadamard bits, atomic consumption |
+
+The public deployment does not host PostgreSQL, model training or the persistent
+specimen worker. `/api/health` exposes those capabilities explicitly. No trained
+checkpoint or completed project telemetry is prefilled. Empty charts mean no
+completed project experiment; no unrelated reference results are substituted.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Video[Licensed recording] --> Pose[Timestamped measured pose]
+  Pose --> Viewer[Video-time rig retargeting]
+  Pose --> Labels[Reviewed behavioral intervals]
+  Labels --> GRU[PyTorch GRU / held-out evaluation]
+  GRU --> Model[Hashed checkpoint and observed motion clips]
+  IBM[IBM physical QPU] --> Raw[Raw shots / counts / job ID / SHA-256]
+  Raw --> Extract[Hadamard-only finite extraction]
+  Extract --> DB[(PostgreSQL measurement rows)]
+  Model --> Fork[Immutable parent snapshot / clone cohort]
+  Fork --> Decision[Conditional state and clip selection]
+  DB --> Decision
+  Decision --> Commit[Atomic bit spend / state / hash-linked event]
+  Commit --> Audit[Offline exact decision replay]
+```
+
+## What makes a branch reproducible
+
+A clone inherits only classical history, position, behavior and model/video
+references. Its origin event commits the parent history head, parent sequence,
+canonical state digest and model digest. Active motion, decision IDs and consumed
+entropy are excluded. Cohorts contain 1?16 branches and use an idempotency key:
+retrying the same request returns the same cohort; changing its arguments is a
+conflict. A parent fork event links every child.
+
+For an independent decision, the GRU predicts a conditional activity
+probability vector. Largest-remainder quantization produces integer weights
+summing to 1,000,000. Rejection sampling consumes a finite hardware-bit stream to
+select the activity and one observed training clip. PostgreSQL locks the specimen
+and unused measurement rows with `FOR UPDATE SKIP LOCKED`. Every drawn bit,
+including rejected draws, commits with the new state and event, or the entire
+decision rolls back. There is no PRNG or simulator fallback.
+
+Audit bundles contain events, extraction provenance, exact raw hardware records
+and sampler parameters. The verifier reconstructs extraction, checks count/memory
+consistency and hashes, detects reused measurements, and replays both draws.
+See [the cloning protocol](docs/CLONING.md) and [quantum methodology](docs/QUANTUM.md).
+
+## Observation data
+
+The viewer uses Rat7M Subject 4 / Day 1 / Camera 6: 33 consecutive source segments,
+959.5 seconds, H.264 at 30 fps. Published HeadF/SpineF/SpineM/SpineL labels are
+projected through Camera6 calibration. Labels span 4.48?499.40 seconds, with the
+first valid body marker at 8.33 seconds. Missing time remains untracked. Paws and
+tail are not measured by this reference adapter. Artist-rig depth and anatomy are
+estimates, not a calibrated 3D reconstruction. Source rights, hashes and
+attribution are in [ASSETS.md](docs/ASSETS.md) and `models/`.
+
+The elapsed session and playback phase use `models/observatory.json`, not page
+mount time. `/api/observatory` supplies server time; the browser uses a monotonic
+clock between synchronizations and retains a local fallback anchor. Refreshing
+or reopening the page does not create a new observatory session.
+
+## Local setup
+
+Use Python 3.11, Node 24 and PostgreSQL 18 (or Docker Compose). `package-lock.json`
+locks JavaScript; tested Python direct versions are in `requirements.lock`.
+
+```sh
+python -m venv .venv
+# Activate the environment for your shell.
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e '.[dev,learning,quantum]'
+npm ci
+npm run build
+```
+
+Copy `.env.example` to `.env`. Configure a PostgreSQL URL and a unique operator
+token of at least 32 characters. Configure IBM credentials only if using hardware.
+Keep `.env`, `.data`, private recordings and model checkpoints out of Git.
+
+```sh
+alembic upgrade head
+uvicorn backend.app:app --host 127.0.0.1 --port 8000 --no-access-log
+# Separate terminal:
+python -m backend.worker
+```
+
+On Windows with PostgreSQL 18 installed, `scripts/start_local_postgres.py` creates
+only a project-owned cluster on port 55439 and generates local credentials.
+`Start-ImmortalRat.cmd` resumes that database, the API, worker and read-only IBM
+refresh using the saved configuration. It submits no hardware job.
+
+Docker alternative: set `POSTGRES_PASSWORD` and `IMMORTAL_API_TOKEN` in `.env`,
+then run `docker compose up --build -d` and open http://localhost:8080.
+
+Reproduce the long video and measured reference pose (requires FFmpeg and source
+downloads):
+
+```sh
+python scripts/reproduce_rat7m.py
+python scripts/prepare_rat7m_pose.py
+```
+
+The checksum-verified long video stays in `.data/`; it is served separately from
+GitHub source. See [deployment](docs/DEPLOYMENT.md) for persistent volume setup and
+Vercel's isolated public release staging.
+
+## Real branch workflow
+
+1. Register the checksum-verified recording and import its matching pose.
+2. Save human-reviewed activity intervals. Marker coordinates alone are not
+   behavioral labels.
+3. Queue worker training and inspect held-out metrics. No accuracy is fabricated.
+4. Submit an operator-authorized Hadamard batch to your configured IBM instance.
+   Wait for actual completion and extraction; Bell/CHSH data cannot fund branches.
+5. Create a mirror cohort or request independent branches once a model and enough
+   unconsumed hardware bits exist.
+6. Export each branch audit and verify it offline.
+
+```sh
+python scripts/clone_cohort.py --parent SPECIMEN_ID --count 4 --mode mirror
+python -m verification.verify --bundle branch-audit.json
+```
+
+For exact authenticated request contracts see [API.md](docs/API.md), the generated
+[OpenAPI schema](docs/openapi.json), and [CLONING.md](docs/CLONING.md).
+
+## Verification
+
+```sh
+pytest
+python scripts/test_postgres.py
+npm test
+npm run build
+python scripts/verify_assets.py
+```
+
+CI runs frontend checks, migration checks, isolated API tests, real PostgreSQL
+transaction tests and asset validation. Quantum SDK and entropy fixtures in tests
+are explicitly synthetic and never displayed as research results. A passing
+contract test is not a completed IBM hardware experiment. Browser/GPU inspection
+and container launch require their respective environments.
+
+## Repository map
+
+| Path | Responsibility |
+|---|---|
+| `frontend/src/` | Observatory clock, measured pose sampling, rig and charts |
+| `backend/` | Authenticated API, cohort snapshots, persistence, worker |
+| `behavior/` | Training, chronological splits, conditional inference |
+| `quantum/` | IBM adapter, extraction, rejection sampler, telemetry validation |
+| `verification/` | Canonical hashing, event chains, raw-record and branch replay |
+| `vision/` | DLC/SLEAP import, smoothing and explicit missing landmarks |
+| `deploy/vercel/` | Slim server-side read-only IBM functions |
+| `tests/` | Integrity, rollback, disjoint consumption and SDK contracts |
+
+Code is MIT licensed. The third-party video and rat model retain their CC BY 4.0
+licenses and attribution. See [security](SECURITY.md),
+[contributing](CONTRIBUTING.md), and [reproducibility](docs/REPRODUCIBILITY.md).
