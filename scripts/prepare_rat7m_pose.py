@@ -38,7 +38,9 @@ def project(points, camera):
 def main():
     manifest = json.loads((ROOT / 'models/rat7m-video-provenance.json').read_text())
     video = ROOT / '.data/rat7m-session.mp4'
-    if hashlib.sha256(video.read_bytes()).hexdigest() != manifest['sha256']:
+    with video.open('rb') as stream:
+        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+    if digest != manifest['sha256']:
         raise ValueError('Curated video checksum mismatch')
     sessions = manifest.get('sessions', [{'day': 1, 'camera': 6, 'start_seconds': 0,
         'duration_seconds': manifest['duration_seconds'], 'first_segment': 0,
@@ -72,7 +74,7 @@ def main():
             if not np.isfinite(local_time) or local_time <= 0 or local_time >= session['duration_seconds']:
                 continue
             time = session['start_seconds'] + local_time
-            bucket = int(time * manifest['output_fps'])
+            bucket = int(time * manifest.get('pose_sampling_fps', 10))
             if bucket <= last_bucket:
                 continue
             last_bucket = bucket
@@ -97,6 +99,7 @@ def main():
                 'license': 'CC BY 4.0',
                 'attribution': manifest['attribution'],
                 'camera': 6, 'native_width': width, 'native_height': height,
+                'sampling_fps': manifest.get('pose_sampling_fps', 10),
                 'confidence_meaning': '1 = finite published marker, not a detector probability',
                 'scope': 'Head and spine markers only. No nose, paws or tail labels. '
                          'Each recording retains its native timestamps, offset by its program start; uncovered times remain untracked.'},

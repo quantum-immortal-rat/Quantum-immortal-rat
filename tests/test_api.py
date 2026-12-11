@@ -174,7 +174,15 @@ def test_shared_observatory_clock_has_stable_epoch(lab):
     c,db,settings,h=lab
     a=c.get('/api/observatory').json();b=c.get('/api/observatory').json()
     assert a['epoch']==b['epoch'] and b['server_time']>=a['server_time']
-    assert a['duration']>3600 and len(a['video_sha256'])==64
+    assert a['duration']>15000 and len(a['video_sha256'])==64
+    assert c.get('/media/observation/not-a-program-part.mp4').status_code==404
+    manifest=json.loads((Path(__file__).resolve().parents[1]/'models/rat7m-video-provenance.json').read_text())
+    part=manifest['media'][0]['file']
+    assert c.get('/media/observation/'+part).status_code==503
+    folder=settings.storage/'rat7m-playback';folder.mkdir(parents=True,exist_ok=True)
+    (folder/part).write_bytes(b'local-playback-part')
+    response=c.get('/media/observation/'+part,headers={'Range':'bytes=0-4'})
+    assert response.status_code==206 and response.content==b'local'
 
 
 def test_clone_cohort_idempotency_lineage_and_atomic_preconditions(lab):

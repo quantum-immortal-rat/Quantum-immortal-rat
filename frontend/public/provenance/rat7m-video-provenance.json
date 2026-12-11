@@ -7,14 +7,17 @@
   "attribution": "Marshall, J. D.; Aldarondo, D.; Wang, W.; Olveczky, B. P.; Dunn, T. (2021). Rat 7M Videos Subject 5 - Days 1 and 2. Figshare. CC BY 4.0.",
   "camera": 6,
   "feed_name": "QRAT / ARENA-06",
-  "native_fps": 120,
+  "native_fps": 30,
+  "encoded_source_fps": 120,
   "output_fps": 30,
-  "width": 768,
-  "height": 606,
-  "duration_seconds": 3761.233333,
-  "sha256": "f6c4a66fbb57f5458f93fa91d65ecda0f793fdfe9a67d8467bfed5e7ab51a571",
-  "bytes": 74122233,
-  "modifications": "130 consecutive source chunks across two recording days, each day in original frame order. Native temporal rate; no repeated or slowed segment. H.264 768x606 at 30 fps, no audio.",
+  "timing_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8530226/",
+  "timestamp_scale": 4.0,
+  "width": 1328,
+  "height": 1048,
+  "duration_seconds": 15044.9322,
+  "sha256": "de85ff86094b5b8824d8d4f239d86978c9a66ffd85a1b2a59cf74925a453309f",
+  "bytes": 697522965,
+  "modifications": "130 unique source chunks across two recording days in frame order. Source packet times and durations multiplied by four to match the original study's documented 30 Hz capture timing. Every H.264 frame retained at original resolution, no re-encoding. Seekable parts for delivery; no repeated source segments.",
   "prerecorded": true,
   "scope": "Two sessions of the same research subject, joined at the documented day boundary; not one uninterrupted experiment.",
   "sessions": [
@@ -25,6 +28,15 @@
       "label": "QRAT / ARENA-06 / SESSION 01",
       "source_doi": "10.6084/m9.figshare.13770565.v1",
       "source_url": "https://figshare.com/articles/dataset/13770565/1",
+      "rights": [
+        {
+          "rights": "Creative Commons Attribution 4.0 International",
+          "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "schemeUri": "https://spdx.org/licenses/",
+          "rightsIdentifier": "cc-by-4.0",
+          "rightsIdentifierScheme": "SPDX"
+        }
+      ],
       "mocap": {
         "name": "mocap-s5-d1.mat",
         "download_url": "https://ndownloader.figshare.com/files/26379277",
@@ -33,16 +45,7 @@
       "first_segment": 0,
       "segment_count": 68,
       "start_seconds": 0,
-      "duration_seconds": 1957.4500000000019,
-      "rights": [
-        {
-          "rights": "Creative Commons Attribution 4.0 International",
-          "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
-          "schemeUri": "https://spdx.org/licenses/",
-          "rightsIdentifier": "cc-by-4.0",
-          "rightsIdentifierScheme": "SPDX"
-        }
-      ]
+      "duration_seconds": 7829.8000000000075
     },
     {
       "subject": 5,
@@ -51,15 +54,6 @@
       "label": "QRAT / ARENA-06 / SESSION 02",
       "source_doi": "10.6084/m9.figshare.13769833.v1",
       "source_url": "https://figshare.com/articles/dataset/13769833/1",
-      "mocap": {
-        "name": "mocap-s5-d2.mat",
-        "download_url": "https://ndownloader.figshare.com/files/26379280",
-        "computed_md5": "70c9961be463f4800456bc277d161c91"
-      },
-      "first_segment": 68,
-      "segment_count": 62,
-      "start_seconds": 1957.4500000000019,
-      "duration_seconds": 1803.791666666668,
       "rights": [
         {
           "rights": "Creative Commons Attribution 4.0 International",
@@ -68,7 +62,16 @@
           "rightsIdentifier": "cc-by-4.0",
           "rightsIdentifierScheme": "SPDX"
         }
-      ]
+      ],
+      "mocap": {
+        "name": "mocap-s5-d2.mat",
+        "download_url": "https://ndownloader.figshare.com/files/26379280",
+        "computed_md5": "70c9961be463f4800456bc277d161c91"
+      },
+      "first_segment": 68,
+      "segment_count": 62,
+      "start_seconds": 7829.8000000000075,
+      "duration_seconds": 7215.166666666672
     }
   ],
   "segments": [
@@ -76,781 +79,1096 @@
       "name": "s5-d1-camera6-0.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391982",
       "size": 6561835,
-      "computed_md5": "3fc55e419ced7a577051ec5ab8d6d5e8"
+      "computed_md5": "3fc55e419ced7a577051ec5ab8d6d5e8",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-3500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391979",
       "size": 8643274,
-      "computed_md5": "9c99b0f4efcb838b78d106a5054f1adb"
+      "computed_md5": "9c99b0f4efcb838b78d106a5054f1adb",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-7000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391976",
       "size": 7468762,
-      "computed_md5": "73e06b9ec237edaaad78587057dce676"
+      "computed_md5": "73e06b9ec237edaaad78587057dce676",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-10500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391973",
       "size": 8057491,
-      "computed_md5": "c7b3325559788f706081f87404a34c54"
+      "computed_md5": "c7b3325559788f706081f87404a34c54",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-14000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391970",
       "size": 6846900,
-      "computed_md5": "090802adf2dc68ca383bcb32e62d17e9"
+      "computed_md5": "090802adf2dc68ca383bcb32e62d17e9",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-17500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391967",
       "size": 6610048,
-      "computed_md5": "8ed43f557905008f9b973df76b20dbf9"
+      "computed_md5": "8ed43f557905008f9b973df76b20dbf9",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-21000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391964",
       "size": 5252592,
-      "computed_md5": "70ff1ab13616c14a7f49b52e4dcff014"
+      "computed_md5": "70ff1ab13616c14a7f49b52e4dcff014",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-24500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391961",
       "size": 5523010,
-      "computed_md5": "d9a309a938df964b1680cb7a4c932127"
+      "computed_md5": "d9a309a938df964b1680cb7a4c932127",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-28000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391958",
       "size": 5284869,
-      "computed_md5": "44a8440f70d8c6ed2194af18415a3e2d"
+      "computed_md5": "44a8440f70d8c6ed2194af18415a3e2d",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-31500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391955",
       "size": 5565911,
-      "computed_md5": "772f0210224cbda0061130b10df014e6"
+      "computed_md5": "772f0210224cbda0061130b10df014e6",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-35000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391952",
       "size": 5005333,
-      "computed_md5": "b8db3c0fa68eadb55b8a88011d26ca74"
+      "computed_md5": "b8db3c0fa68eadb55b8a88011d26ca74",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-38500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391949",
       "size": 6065500,
-      "computed_md5": "cd478eb09b9ad39a0c453a9f4c8a7779"
+      "computed_md5": "cd478eb09b9ad39a0c453a9f4c8a7779",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-42000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391946",
       "size": 6764109,
-      "computed_md5": "71ccb27813664f9d0a6be1d992f9dcab"
+      "computed_md5": "71ccb27813664f9d0a6be1d992f9dcab",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-45500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391943",
       "size": 6612251,
-      "computed_md5": "f48c6c91869a2e5e5c3f35570526b029"
+      "computed_md5": "f48c6c91869a2e5e5c3f35570526b029",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-49000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391940",
       "size": 8427149,
-      "computed_md5": "388239061152cbf3ad9e49900797d9e2"
+      "computed_md5": "388239061152cbf3ad9e49900797d9e2",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-52500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391934",
       "size": 6620593,
-      "computed_md5": "aff722b567cfe498b5d4cb9b10f42d67"
+      "computed_md5": "aff722b567cfe498b5d4cb9b10f42d67",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-56000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391931",
       "size": 3925686,
-      "computed_md5": "9e2ae998658474c6cc3cb223c67112ab"
+      "computed_md5": "9e2ae998658474c6cc3cb223c67112ab",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-59500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391928",
       "size": 8013029,
-      "computed_md5": "2d6b8679d94efd790d6ac688fd20d5bc"
+      "computed_md5": "2d6b8679d94efd790d6ac688fd20d5bc",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-63000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391925",
       "size": 6553710,
-      "computed_md5": "0cda95b819b4dea7c90e69c8f0f87afc"
+      "computed_md5": "0cda95b819b4dea7c90e69c8f0f87afc",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-66500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391922",
       "size": 4339206,
-      "computed_md5": "841b2f34966337b9e9763c36f51c6c27"
+      "computed_md5": "841b2f34966337b9e9763c36f51c6c27",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-70000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391919",
       "size": 5088835,
-      "computed_md5": "c540f1ec372f7d873ecd2bb2ffb63d31"
+      "computed_md5": "c540f1ec372f7d873ecd2bb2ffb63d31",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-73500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391916",
       "size": 3233405,
-      "computed_md5": "d85af7ab17ec3ca412baae0ab3133d23"
+      "computed_md5": "d85af7ab17ec3ca412baae0ab3133d23",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-77000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391913",
       "size": 3172304,
-      "computed_md5": "32defa40cf02a3fe97ab15648e98992b"
+      "computed_md5": "32defa40cf02a3fe97ab15648e98992b",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-80500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391910",
       "size": 3135701,
-      "computed_md5": "14472133ad7eafc6470a43dfb68e1aa0"
+      "computed_md5": "14472133ad7eafc6470a43dfb68e1aa0",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-84000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391907",
       "size": 3087157,
-      "computed_md5": "8f9a71075e4225c53392a0eeea0ae94d"
+      "computed_md5": "8f9a71075e4225c53392a0eeea0ae94d",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-87500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391904",
       "size": 5178935,
-      "computed_md5": "92c06bb87b8482657e0baac00e97431d"
+      "computed_md5": "92c06bb87b8482657e0baac00e97431d",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-91000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391901",
       "size": 6735976,
-      "computed_md5": "7eef49bab5bb6c2b6d84e42718e466ff"
+      "computed_md5": "7eef49bab5bb6c2b6d84e42718e466ff",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-94500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391898",
       "size": 7210058,
-      "computed_md5": "003c4e32270359048f02d28da7f45c88"
+      "computed_md5": "003c4e32270359048f02d28da7f45c88",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-98000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391895",
       "size": 4476234,
-      "computed_md5": "b56420f95813a237627967822d9b937a"
+      "computed_md5": "b56420f95813a237627967822d9b937a",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-101500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391892",
       "size": 7718554,
-      "computed_md5": "a3b20b8a84dea4b07a039c5cce862734"
+      "computed_md5": "a3b20b8a84dea4b07a039c5cce862734",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-105000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391889",
       "size": 7447431,
-      "computed_md5": "c602df9b41698ffc79798528c16c45b4"
+      "computed_md5": "c602df9b41698ffc79798528c16c45b4",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-108500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391886",
       "size": 7366136,
-      "computed_md5": "b69d100a03e978d948f6aaa870cd9a76"
+      "computed_md5": "b69d100a03e978d948f6aaa870cd9a76",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-112000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391883",
       "size": 7011171,
-      "computed_md5": "648a2a5567bf92abaeba5205f4e9e525"
+      "computed_md5": "648a2a5567bf92abaeba5205f4e9e525",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-115500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391880",
       "size": 5911546,
-      "computed_md5": "01d310feb91e2048ac61217137da214d"
+      "computed_md5": "01d310feb91e2048ac61217137da214d",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-119000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391877",
       "size": 4821847,
-      "computed_md5": "7598fc18032f5f82395e6cd93a1568a4"
+      "computed_md5": "7598fc18032f5f82395e6cd93a1568a4",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-122500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391874",
       "size": 5366096,
-      "computed_md5": "dfc5a7dbf9b321ccdf407b3a30f66a9c"
+      "computed_md5": "dfc5a7dbf9b321ccdf407b3a30f66a9c",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-126000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391871",
       "size": 8229598,
-      "computed_md5": "b946360396d6956fe9e9ab8a708dcbb3"
+      "computed_md5": "b946360396d6956fe9e9ab8a708dcbb3",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-129500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391868",
       "size": 5733005,
-      "computed_md5": "efdaa1189054dfc761fc3cb65fa67537"
+      "computed_md5": "efdaa1189054dfc761fc3cb65fa67537",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-133000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391865",
       "size": 3505597,
-      "computed_md5": "09fdaef02856d1b9d57dd9adfd654b3e"
+      "computed_md5": "09fdaef02856d1b9d57dd9adfd654b3e",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-136500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391862",
       "size": 3846920,
-      "computed_md5": "17b014867419d03cfc2693bff2ddac15"
+      "computed_md5": "17b014867419d03cfc2693bff2ddac15",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-140000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391859",
       "size": 5798778,
-      "computed_md5": "2258eac07c29f48316829fcf7fd4da67"
+      "computed_md5": "2258eac07c29f48316829fcf7fd4da67",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-143500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391856",
       "size": 6496192,
-      "computed_md5": "f7c6d4caf7991fa6067451d33984fc09"
+      "computed_md5": "f7c6d4caf7991fa6067451d33984fc09",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-147000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391853",
       "size": 5753303,
-      "computed_md5": "1f110d7141e4767f735160b1e4dd925d"
+      "computed_md5": "1f110d7141e4767f735160b1e4dd925d",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-150500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391850",
       "size": 7646441,
-      "computed_md5": "bf1a1b143ef1afab83331cd2ba8ea3b0"
+      "computed_md5": "bf1a1b143ef1afab83331cd2ba8ea3b0",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-154000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391847",
       "size": 7938277,
-      "computed_md5": "8653a96680ac9681515eb5e55f885033"
+      "computed_md5": "8653a96680ac9681515eb5e55f885033",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-157500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391844",
       "size": 6763275,
-      "computed_md5": "58c5e7dedec66fc90e4c509f52d979a0"
+      "computed_md5": "58c5e7dedec66fc90e4c509f52d979a0",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-161000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391841",
       "size": 7255115,
-      "computed_md5": "04999d3411ffa7fbdfa9a0b0df6280f7"
+      "computed_md5": "04999d3411ffa7fbdfa9a0b0df6280f7",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-164500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391838",
       "size": 9011911,
-      "computed_md5": "1938aef3c014589a9bc3ba6b9d84700f"
+      "computed_md5": "1938aef3c014589a9bc3ba6b9d84700f",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-168000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391835",
       "size": 8712796,
-      "computed_md5": "3e01ec93bbad29d0cdaabad352f3be12"
+      "computed_md5": "3e01ec93bbad29d0cdaabad352f3be12",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-171500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391832",
       "size": 7584816,
-      "computed_md5": "6dd0454f60f4e55b155b65a4375c95ef"
+      "computed_md5": "6dd0454f60f4e55b155b65a4375c95ef",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-175000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391829",
       "size": 6504919,
-      "computed_md5": "800dc48a67db0814c1dcd795f3c8e457"
+      "computed_md5": "800dc48a67db0814c1dcd795f3c8e457",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-178500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391826",
       "size": 4466020,
-      "computed_md5": "ad378a061de8b7e3cb3b1a72ef73fbe8"
+      "computed_md5": "ad378a061de8b7e3cb3b1a72ef73fbe8",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-182000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391823",
       "size": 4270643,
-      "computed_md5": "451e64bd3553caf9af896f0a1b59879e"
+      "computed_md5": "451e64bd3553caf9af896f0a1b59879e",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-185500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391820",
       "size": 4191091,
-      "computed_md5": "e6be1ff6b85e4efdaac746c0d2582f16"
+      "computed_md5": "e6be1ff6b85e4efdaac746c0d2582f16",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-189000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391817",
       "size": 4936198,
-      "computed_md5": "e9c2c17a4d90ceb81b66b06b7b3e9695"
+      "computed_md5": "e9c2c17a4d90ceb81b66b06b7b3e9695",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-192500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391814",
       "size": 5359762,
-      "computed_md5": "2cf1e3a12e77496af1fa83f322017b75"
+      "computed_md5": "2cf1e3a12e77496af1fa83f322017b75",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-196000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391811",
       "size": 5431383,
-      "computed_md5": "dfb9e5d6e555978ca16a5b20ba63f5bd"
+      "computed_md5": "dfb9e5d6e555978ca16a5b20ba63f5bd",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-199500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391808",
       "size": 5479891,
-      "computed_md5": "3eb5e97f6555bfbb430ba9512fe00bfc"
+      "computed_md5": "3eb5e97f6555bfbb430ba9512fe00bfc",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-203000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391805",
       "size": 6199996,
-      "computed_md5": "15baf56015f7a6056f727bce2b1ada6d"
+      "computed_md5": "15baf56015f7a6056f727bce2b1ada6d",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-206500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391802",
       "size": 5353904,
-      "computed_md5": "5b090dcfc7a9f4dd681aca4e591b1fcc"
+      "computed_md5": "5b090dcfc7a9f4dd681aca4e591b1fcc",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-210000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391799",
       "size": 3558264,
-      "computed_md5": "0732ff256b112e5afc1100f745297faf"
+      "computed_md5": "0732ff256b112e5afc1100f745297faf",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-213500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391796",
       "size": 3252079,
-      "computed_md5": "47e06a22a7e6917fa99508815aa05a1a"
+      "computed_md5": "47e06a22a7e6917fa99508815aa05a1a",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-217000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391793",
       "size": 3078404,
-      "computed_md5": "0f5ebf8b3b7022d34338f35e0e1e8fa2"
+      "computed_md5": "0f5ebf8b3b7022d34338f35e0e1e8fa2",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-220500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391790",
       "size": 3118668,
-      "computed_md5": "ed127c02b8cda4f5ddd84ca40468878a"
+      "computed_md5": "ed127c02b8cda4f5ddd84ca40468878a",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-224000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391787",
       "size": 3108417,
-      "computed_md5": "ff215a3c22698445f8b957227c6224df"
+      "computed_md5": "ff215a3c22698445f8b957227c6224df",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-227500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391784",
       "size": 3075717,
-      "computed_md5": "d5bb0ef43009016a49815b184ffdf9fb"
+      "computed_md5": "d5bb0ef43009016a49815b184ffdf9fb",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-231000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391781",
       "size": 3219307,
-      "computed_md5": "b0193887ca384cee118324bbed178e7e"
+      "computed_md5": "b0193887ca384cee118324bbed178e7e",
+      "frames": 3500
     },
     {
       "name": "s5-d1-camera6-234500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26391778",
       "size": 766755,
-      "computed_md5": "65f7ed2603ae6052214a423af8ef2a64"
+      "computed_md5": "65f7ed2603ae6052214a423af8ef2a64",
+      "frames": 394
     },
     {
       "name": "s5-d2-camera6-0.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390659",
       "size": 10545247,
-      "computed_md5": "5734be915db712c11c53611b6775c1ec"
+      "computed_md5": "5734be915db712c11c53611b6775c1ec",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-3500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390650",
       "size": 9281959,
-      "computed_md5": "f1b3775325d335bcedeec0e25e836db2"
+      "computed_md5": "f1b3775325d335bcedeec0e25e836db2",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-7000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390641",
       "size": 6459577,
-      "computed_md5": "cc0e7d4c55b63478632e098f7a57804c"
+      "computed_md5": "cc0e7d4c55b63478632e098f7a57804c",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-10500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390635",
       "size": 7438606,
-      "computed_md5": "7b0f3c369f445dc319c415a1570e2c0d"
+      "computed_md5": "7b0f3c369f445dc319c415a1570e2c0d",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-14000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390632",
       "size": 9027528,
-      "computed_md5": "9815511e57d2da26b2a3ff415573577e"
+      "computed_md5": "9815511e57d2da26b2a3ff415573577e",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-17500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390629",
       "size": 8190777,
-      "computed_md5": "46f6ab3e368ee99eeb42ae8ac2457f4f"
+      "computed_md5": "46f6ab3e368ee99eeb42ae8ac2457f4f",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-21000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390626",
       "size": 7297718,
-      "computed_md5": "5bee24470e965b9f5a9183efc798e65d"
+      "computed_md5": "5bee24470e965b9f5a9183efc798e65d",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-24500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390623",
       "size": 5465274,
-      "computed_md5": "c832e91b3b7e8500321af3fcd97ae171"
+      "computed_md5": "c832e91b3b7e8500321af3fcd97ae171",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-28000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390620",
       "size": 6145627,
-      "computed_md5": "a0b3ae084b056c6c624c7950f41fc117"
+      "computed_md5": "a0b3ae084b056c6c624c7950f41fc117",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-31500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390617",
       "size": 8621317,
-      "computed_md5": "516d8af9ee2828a7b8da22f3a0770471"
+      "computed_md5": "516d8af9ee2828a7b8da22f3a0770471",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-35000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390611",
       "size": 5802619,
-      "computed_md5": "6c5de4bd2d24668d2b0168160aa62d86"
+      "computed_md5": "6c5de4bd2d24668d2b0168160aa62d86",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-38500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390608",
       "size": 3283508,
-      "computed_md5": "c78f73c0ffb593eb6b6a868494a09e59"
+      "computed_md5": "c78f73c0ffb593eb6b6a868494a09e59",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-42000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390605",
       "size": 2619714,
-      "computed_md5": "ab91602308659dbb284bed154de71c0e"
+      "computed_md5": "ab91602308659dbb284bed154de71c0e",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-45500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390602",
       "size": 2851372,
-      "computed_md5": "afb66f5ce307721cf3be07fa467aba17"
+      "computed_md5": "afb66f5ce307721cf3be07fa467aba17",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-49000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390599",
       "size": 4828949,
-      "computed_md5": "fcd7fa703493b3d884c992acca77dc46"
+      "computed_md5": "fcd7fa703493b3d884c992acca77dc46",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-52500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390596",
       "size": 8289762,
-      "computed_md5": "97d53b00783cbdb08bc21bc81b849974"
+      "computed_md5": "97d53b00783cbdb08bc21bc81b849974",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-56000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390590",
       "size": 4104392,
-      "computed_md5": "c17655b94ed9c43127e87cacbfade454"
+      "computed_md5": "c17655b94ed9c43127e87cacbfade454",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-59500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390587",
       "size": 4496859,
-      "computed_md5": "404be2577dcbb77ef02406fe97ceb810"
+      "computed_md5": "404be2577dcbb77ef02406fe97ceb810",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-63000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390584",
       "size": 5144677,
-      "computed_md5": "9cc64af7a3a1972c3d21fe48dea79a80"
+      "computed_md5": "9cc64af7a3a1972c3d21fe48dea79a80",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-66500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390581",
       "size": 5177853,
-      "computed_md5": "39c0c5751d290c8f1d983ad520e699be"
+      "computed_md5": "39c0c5751d290c8f1d983ad520e699be",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-70000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390578",
       "size": 4033606,
-      "computed_md5": "e348efe0093f027fab5ce8d6a531307f"
+      "computed_md5": "e348efe0093f027fab5ce8d6a531307f",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-73500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390575",
       "size": 6022966,
-      "computed_md5": "515c333181a8b7a34228b39b0e152b08"
+      "computed_md5": "515c333181a8b7a34228b39b0e152b08",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-77000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390572",
       "size": 5897516,
-      "computed_md5": "7f7c82bbcd4c6636c7a37fcacbb6b51e"
+      "computed_md5": "7f7c82bbcd4c6636c7a37fcacbb6b51e",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-80500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390569",
       "size": 7428458,
-      "computed_md5": "60120fe942471a8ba8928c0220d870f0"
+      "computed_md5": "60120fe942471a8ba8928c0220d870f0",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-84000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390566",
       "size": 8149729,
-      "computed_md5": "1d9cba3404d1818351d01e229933b5d6"
+      "computed_md5": "1d9cba3404d1818351d01e229933b5d6",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-87500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390563",
       "size": 6999473,
-      "computed_md5": "5c8497b2592b81aa26854aabf22475fd"
+      "computed_md5": "5c8497b2592b81aa26854aabf22475fd",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-91000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390560",
       "size": 7108792,
-      "computed_md5": "eda7385858ce88055980f420901a3179"
+      "computed_md5": "eda7385858ce88055980f420901a3179",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-94500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390557",
       "size": 5833688,
-      "computed_md5": "3aa7d14a25c8553d601fed9a267f57bc"
+      "computed_md5": "3aa7d14a25c8553d601fed9a267f57bc",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-98000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390554",
       "size": 4503484,
-      "computed_md5": "537378e759fa97d04cbc1d64fcd6478c"
+      "computed_md5": "537378e759fa97d04cbc1d64fcd6478c",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-101500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390551",
       "size": 5295978,
-      "computed_md5": "5442c0cb31a64d01574eec8f000f50f0"
+      "computed_md5": "5442c0cb31a64d01574eec8f000f50f0",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-105000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390548",
       "size": 4001370,
-      "computed_md5": "3e408c8b93a289c9b29abcd9a017cc4a"
+      "computed_md5": "3e408c8b93a289c9b29abcd9a017cc4a",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-108500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390545",
       "size": 4440797,
-      "computed_md5": "e889a10ba95b2cb61191ec2211bac6f4"
+      "computed_md5": "e889a10ba95b2cb61191ec2211bac6f4",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-112000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390542",
       "size": 4716828,
-      "computed_md5": "7aa8bba7f8a62d5a15b25c13b708024c"
+      "computed_md5": "7aa8bba7f8a62d5a15b25c13b708024c",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-115500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390536",
       "size": 3091922,
-      "computed_md5": "e7cc41d7b1f77edc3fb0c59341838981"
+      "computed_md5": "e7cc41d7b1f77edc3fb0c59341838981",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-119000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390533",
       "size": 2510835,
-      "computed_md5": "781539f1951fb771b7a85d40c93e70eb"
+      "computed_md5": "781539f1951fb771b7a85d40c93e70eb",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-122500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390530",
       "size": 2411403,
-      "computed_md5": "6303332ebd9acd6349d50a69bf02bfed"
+      "computed_md5": "6303332ebd9acd6349d50a69bf02bfed",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-126000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390527",
       "size": 2473154,
-      "computed_md5": "7d1052b5c38f534a2854931c70b160af"
+      "computed_md5": "7d1052b5c38f534a2854931c70b160af",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-129500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390524",
       "size": 2487760,
-      "computed_md5": "36498e5756d97d523589057ec63ee488"
+      "computed_md5": "36498e5756d97d523589057ec63ee488",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-133000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390521",
       "size": 2419968,
-      "computed_md5": "bd55de1e8826053e52f8b00c02bae13a"
+      "computed_md5": "bd55de1e8826053e52f8b00c02bae13a",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-136500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390518",
       "size": 2454138,
-      "computed_md5": "9a9da394fc7a31d8053ac522720cfdcf"
+      "computed_md5": "9a9da394fc7a31d8053ac522720cfdcf",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-140000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390515",
       "size": 2420023,
-      "computed_md5": "6ec0f05dcd3b943844d3322e2926a21d"
+      "computed_md5": "6ec0f05dcd3b943844d3322e2926a21d",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-143500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390509",
       "size": 2492644,
-      "computed_md5": "17ea650dae49e59bca866221d388876b"
+      "computed_md5": "17ea650dae49e59bca866221d388876b",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-147000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390506",
       "size": 2490427,
-      "computed_md5": "bd9285b9605bcf7185ed9da05884cae5"
+      "computed_md5": "bd9285b9605bcf7185ed9da05884cae5",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-150500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390503",
       "size": 2596341,
-      "computed_md5": "134f3aba95e5a3e7b8a1be8eda94f0a7"
+      "computed_md5": "134f3aba95e5a3e7b8a1be8eda94f0a7",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-154000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390500",
       "size": 2401066,
-      "computed_md5": "d922a8fe4bfe787a6edfbe96861a8e36"
+      "computed_md5": "d922a8fe4bfe787a6edfbe96861a8e36",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-157500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390497",
       "size": 2375540,
-      "computed_md5": "c77715d84befc5c90e6322cb781a5589"
+      "computed_md5": "c77715d84befc5c90e6322cb781a5589",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-161000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390494",
       "size": 2671501,
-      "computed_md5": "e250dded2d06ebb6e825970da45c7932"
+      "computed_md5": "e250dded2d06ebb6e825970da45c7932",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-164500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390491",
       "size": 2632439,
-      "computed_md5": "85ada2f554b5da09d2a56a18d77e255b"
+      "computed_md5": "85ada2f554b5da09d2a56a18d77e255b",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-168000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390488",
       "size": 5446311,
-      "computed_md5": "9cd30d744a924c9454bd52e38bb5f33b"
+      "computed_md5": "9cd30d744a924c9454bd52e38bb5f33b",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-171500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390485",
       "size": 4766140,
-      "computed_md5": "8f7cb2509b2032ae4b7a2ae951a37905"
+      "computed_md5": "8f7cb2509b2032ae4b7a2ae951a37905",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-175000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390482",
       "size": 4850539,
-      "computed_md5": "243110027c968d33a8ea1ba3fa0f3cff"
+      "computed_md5": "243110027c968d33a8ea1ba3fa0f3cff",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-178500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390479",
       "size": 7836744,
-      "computed_md5": "43d07f10221164e704ee1165d4f10971"
+      "computed_md5": "43d07f10221164e704ee1165d4f10971",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-182000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390476",
       "size": 5584267,
-      "computed_md5": "c58c70fc86acd820dffa0e96d2ef6a4a"
+      "computed_md5": "c58c70fc86acd820dffa0e96d2ef6a4a",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-185500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390473",
       "size": 5139206,
-      "computed_md5": "7db1dfa114969e3ea6fdd95d37cef66c"
+      "computed_md5": "7db1dfa114969e3ea6fdd95d37cef66c",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-189000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390470",
       "size": 5187526,
-      "computed_md5": "ca18f90f3b0e34ee8c7965ef7de1b737"
+      "computed_md5": "ca18f90f3b0e34ee8c7965ef7de1b737",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-192500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390467",
       "size": 5613441,
-      "computed_md5": "64616ee3b6203105daef8f74cfa1a736"
+      "computed_md5": "64616ee3b6203105daef8f74cfa1a736",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-196000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390464",
       "size": 4833148,
-      "computed_md5": "ec4ef3c28a52ac3183201ea11bf18723"
+      "computed_md5": "ec4ef3c28a52ac3183201ea11bf18723",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-199500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390461",
       "size": 4196386,
-      "computed_md5": "568b1bce6c794a3b4de431f92e22210f"
+      "computed_md5": "568b1bce6c794a3b4de431f92e22210f",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-203000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390458",
       "size": 6568277,
-      "computed_md5": "3d39e0e740c1e02fb44a66518761e305"
+      "computed_md5": "3d39e0e740c1e02fb44a66518761e305",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-206500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390452",
       "size": 6338383,
-      "computed_md5": "0293e2936ee432ce88fd6dd677ac8891"
+      "computed_md5": "0293e2936ee432ce88fd6dd677ac8891",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-210000.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390449",
       "size": 5257622,
-      "computed_md5": "c9c32a2d978ced35d480e1413d1d3950"
+      "computed_md5": "c9c32a2d978ced35d480e1413d1d3950",
+      "frames": 3500
     },
     {
       "name": "s5-d2-camera6-213500.mp4",
       "download_url": "https://ndownloader.figshare.com/files/26390446",
       "size": 3760383,
-      "computed_md5": "209905ec69ba25a6e86eb5bf360ab4e1"
+      "computed_md5": "209905ec69ba25a6e86eb5bf360ab4e1",
+      "frames": 2955
     }
-  ]
+  ],
+  "media": [
+    {
+      "file": "arena-06-000.mp4",
+      "start_seconds": 0.0,
+      "duration_seconds": 608.332,
+      "sha256": "1a9e95072c66ff6eb70c795508f07d36233779b1653c952c488614ad1eee2b49",
+      "bytes": 39102647
+    },
+    {
+      "file": "arena-06-001.mp4",
+      "start_seconds": 608.332,
+      "duration_seconds": 599.9986,
+      "sha256": "cb863742e0ef3fd15919545ce2829da6e22928255f0448fe00056f6446535521",
+      "bytes": 28563546
+    },
+    {
+      "file": "arena-06-002.mp4",
+      "start_seconds": 1208.3306,
+      "duration_seconds": 599.9985999999999,
+      "sha256": "2b7b57443944aa8b9005fd91617968631213f4217bdfe1b82c190f62fd0894b7",
+      "bytes": 35077326
+    },
+    {
+      "file": "arena-06-003.mp4",
+      "start_seconds": 1808.3292,
+      "duration_seconds": 599.9988000000001,
+      "sha256": "f1c37b381183409dcdca09432487a7d16f9829320c13a9f0d3326c28dd0d23ea",
+      "bytes": 29083354
+    },
+    {
+      "file": "arena-06-004.mp4",
+      "start_seconds": 2408.328,
+      "duration_seconds": 599.9985999999999,
+      "sha256": "838899e3178fc69d841e12b094a9f302b12d0aea25bbaa5c94ae45f6571d2b7e",
+      "bytes": 17722291
+    },
+    {
+      "file": "arena-06-005.mp4",
+      "start_seconds": 3008.3266,
+      "duration_seconds": 599.9986000000004,
+      "sha256": "664906df2c617f38bb00babfec6d4573efa465402129324e244f22273269a230",
+      "bytes": 34438439
+    },
+    {
+      "file": "arena-06-006.mp4",
+      "start_seconds": 3608.3252,
+      "duration_seconds": 599.9983999999995,
+      "sha256": "6fc9ee791fb128d9fe36ea0c33e78f13575806b52f70ffe279529e7059b3713f",
+      "bytes": 31715622
+    },
+    {
+      "file": "arena-06-007.mp4",
+      "start_seconds": 4208.3236,
+      "duration_seconds": 599.9988000000003,
+      "sha256": "9cd4c148fdd31227b2668a5dc5ee51a6105badcd199ef7ad8482d79778a971c7",
+      "bytes": 27410518
+    },
+    {
+      "file": "arena-06-008.mp4",
+      "start_seconds": 4808.3224,
+      "duration_seconds": 599.9985999999999,
+      "sha256": "edb6a3df4b380b6a93b6c7005449d50116df8be67aec970f7c63d939e6ce2ee9",
+      "bytes": 35446334
+    },
+    {
+      "file": "arena-06-009.mp4",
+      "start_seconds": 5408.321,
+      "duration_seconds": 599.9985999999999,
+      "sha256": "cedf8e996cc2a4f35558fe22d12a16f0e764239341db7f785f3512471c210c99",
+      "bytes": 39519566
+    },
+    {
+      "file": "arena-06-010.mp4",
+      "start_seconds": 6008.3196,
+      "duration_seconds": 599.9988000000003,
+      "sha256": "beb5ce69b0e2e3ad77fb5005fe3cbdebb9d7d5dc01d1b7978cc1eddbed5de91d",
+      "bytes": 24451949
+    },
+    {
+      "file": "arena-06-011.mp4",
+      "start_seconds": 6608.3184,
+      "duration_seconds": 599.9985999999999,
+      "sha256": "752fcf3a1e96327be989305bf9c15d48cc65e5c14c2dbf6d88453700e6202cd9",
+      "bytes": 25020509
+    },
+    {
+      "file": "arena-06-012.mp4",
+      "start_seconds": 7208.317,
+      "duration_seconds": 599.9985999999999,
+      "sha256": "025c0809261e981d9d77c98ad983b890611e7137bf3f70683d9f54cdef5458cc",
+      "bytes": 16059762
+    },
+    {
+      "file": "arena-06-013.mp4",
+      "start_seconds": 7808.3156,
+      "duration_seconds": 596.4652000000006,
+      "sha256": "73017e30fca207ad2def44541f2d2f257e24f7201fbdeeb896f1e88862e63378",
+      "bytes": 43186967
+    },
+    {
+      "file": "arena-06-014.mp4",
+      "start_seconds": 8404.7808,
+      "duration_seconds": 599.9984000000004,
+      "sha256": "6254eb18543b78a39ae48a66235be30fcfb0651dfcb7a09ee759d3f23f361695",
+      "bytes": 37045368
+    },
+    {
+      "file": "arena-06-015.mp4",
+      "start_seconds": 9004.7792,
+      "duration_seconds": 599.9987999999994,
+      "sha256": "df33def31d4214dc9e08b4c2c4be44523a616696307b8a9ca8bfeacbbc403959",
+      "bytes": 20651639
+    },
+    {
+      "file": "arena-06-016.mp4",
+      "start_seconds": 9604.778,
+      "duration_seconds": 599.998599999999,
+      "sha256": "dd3d84191697cd03011b366776dd220524e2407a349e009de489c0ffa1edf097",
+      "bytes": 26830130
+    },
+    {
+      "file": "arena-06-017.mp4",
+      "start_seconds": 10204.7766,
+      "duration_seconds": 599.9986000000008,
+      "sha256": "11447094715eac2611df776d243d0ac31189dd010e82fb0ff5295abac1d9a5d2",
+      "bytes": 34382011
+    },
+    {
+      "file": "arena-06-018.mp4",
+      "start_seconds": 10804.7752,
+      "duration_seconds": 599.9987999999994,
+      "sha256": "46439bd358aba3dd51bef0dce0b5a917157252745157a9f6aec50f5b766df424",
+      "bytes": 27976298
+    },
+    {
+      "file": "arena-06-019.mp4",
+      "start_seconds": 11404.774,
+      "duration_seconds": 599.9986000000008,
+      "sha256": "b6de0edaba02700049f45549082172b194153c1edb888c26b85d4f0876295d1b",
+      "bytes": 18065770
+    },
+    {
+      "file": "arena-06-020.mp4",
+      "start_seconds": 12004.7726,
+      "duration_seconds": 599.998599999999,
+      "sha256": "d1ce22d45b83f1791226b08ef74a15f60058bed894133123bce106b6c4d8f86e",
+      "bytes": 12593050
+    },
+    {
+      "file": "arena-06-021.mp4",
+      "start_seconds": 12604.7712,
+      "duration_seconds": 599.9984000000004,
+      "sha256": "bfda1608a663f0382ff4a46532953c78100886dc57c51d66049316969a53edb3",
+      "bytes": 12729413
+    },
+    {
+      "file": "arena-06-022.mp4",
+      "start_seconds": 13204.7696,
+      "duration_seconds": 599.9988000000012,
+      "sha256": "5947ac7736f4f03f8c5c2ed97f698eeabf8b8bc7323f53229f8b53b04a84848e",
+      "bytes": 21313096
+    },
+    {
+      "file": "arena-06-023.mp4",
+      "start_seconds": 13804.7684,
+      "duration_seconds": 599.998599999999,
+      "sha256": "a4dd86b79aa851b2060664de9f7cc87c86a3c36f41e97c5862e43cbd2b55918a",
+      "bytes": 29797979
+    },
+    {
+      "file": "arena-06-024.mp4",
+      "start_seconds": 14404.767,
+      "duration_seconds": 599.9986000000008,
+      "sha256": "f4be60fd07e22256d0b864cda46345793e1c885ffb3447c9201d809fe1eb6682",
+      "bytes": 27678219
+    },
+    {
+      "file": "arena-06-025.mp4",
+      "start_seconds": 15004.7656,
+      "duration_seconds": 40.16659999999865,
+      "sha256": "177d49277c93b2d93586718678606c5202fa4d82cd63dfc7226b3506b38781ca",
+      "bytes": 1681841
+    }
+  ],
+  "pose_sampling_fps": 10
 }

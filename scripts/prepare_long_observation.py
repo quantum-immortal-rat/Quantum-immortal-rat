@@ -1,9 +1,11 @@
-"""Build an hour-long Rat7M program from two original Subject 5 sessions.
+"""Build a Rat7M program using the study's documented 30 Hz capture timing.
 
-Source segments stay in frame order at native speed. No segment is repeated.
+Source MP4s are marked 120 FPS although the original study documents 30 Hz.
+Packet timestamps and durations are scaled by four without dropping frames.
 The recording-day transition is retained in the public provenance/timeline.
 """
 from concurrent.futures import ThreadPoolExecutor
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -12,6 +14,40 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / '.data/rat7m'
+CAPTURE_FPS = 30
+ENCODED_FPS = 120
+TIMING_SOURCE = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8530226/'
+
+
+def file_digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def render_recording(segments):
+    """Preserve all original H.264 frames and package seekable 10-minute parts."""
+    (FOLDER/'long-concat.txt').write_text(''.join("file '" + s['name'] + "'\n" for s in segments))
+    output = ROOT / '.data/rat7m-corrected-session.mp4'
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0',
+                    '-i', str(FOLDER/'long-concat.txt'), '-map', '0:v:0', '-c:v', 'copy',
+                    '-bsf:v', 'setts=pts=4*PTS:dts=4*DTS:duration=4*DURATION,h264_metadata=tick_rate=60',
+                    '-video_track_timescale', '120000', '-an', '-movflags', '+faststart', '-y', str(output)], check=True)
+    folder = ROOT / '.data/rat7m-playback'
+    folder.mkdir(exist_ok=True)
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-i', str(output), '-map', '0:v:0',
+                    '-c:v', 'copy', '-f', 'segment', '-segment_time', '600', '-reset_timestamps', '1',
+                    '-segment_format_options', 'movflags=+faststart', '-segment_list', str(folder/'parts.csv'),
+                    '-segment_list_type', 'csv', '-y', str(folder/'arena-06-%03d.mp4')], check=True)
+    media = []
+    with (folder/'parts.csv').open(newline='') as source:
+        for name, start, end in csv.reader(source):
+            path = folder/Path(name).name
+            media.append({'file': path.name, 'start_seconds': float(start),
+                          'duration_seconds': float(end)-float(start),
+                          'sha256': file_digest(path), 'bytes': path.stat().st_size})
+    if any(p['bytes'] >= 100_000_000 for p in media):
+        raise ValueError('Playback part exceeds the static file size budget')
+    return output, media
 
 
 def download(item):
@@ -61,31 +97,29 @@ def main():
         for item in selected:
             info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'stream=nb_frames,r_frame_rate', '-of', 'json', str(FOLDER/item['name'])]))['streams'][0]
             a, b = map(int, info['r_frame_rate'].split('/'))
-            if a / b != 120: raise ValueError('Unexpected source frame rate')
-            duration += int(info['nb_frames']) / 120
+            if a / b != ENCODED_FPS: raise ValueError('Unexpected source encoding frame rate')
+            item['frames'] = int(info['nb_frames'])
+            duration += item['frames'] / CAPTURE_FPS
         session.update(start_seconds=offset, duration_seconds=duration)
         offset += duration
-    (FOLDER/'long-concat.txt').write_text(''.join("file '" + s['name'] + "'\n" for s in segments))
-    output = ROOT / '.data/rat7m-long-session.mp4'
-    print(f'Encoding {offset:.2f} seconds at original speed.', flush=True)
-    with (ROOT/'.data/long-video-encode.log').open('w') as log:
-        subprocess.run(['ffmpeg', '-hide_banner', '-f', 'concat', '-safe', '0', '-i', str(FOLDER/'long-concat.txt'),
-                        '-vf', 'fps=30,scale=768:-2', '-c:v', 'libx264', '-threads', '6', '-preset', 'veryfast', '-crf', '24',
-                        '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', '-y', str(output)], stdout=log, stderr=log, check=True)
-    digest = hashlib.sha256(output.read_bytes()).hexdigest()
+    print(f'Correcting {offset:.2f} seconds to documented 30 Hz capture timing.', flush=True)
+    output, media = render_recording(segments)
+    digest = file_digest(output)
     duration = float(json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'json', str(output)]))['format']['duration'])
     if abs(duration-offset) > .1: raise ValueError('Output duration does not match sources')
     manifest = {'title': 'Rat7M Subject 5 / two-session long laboratory observation',
                 'source_doi': sessions[0]['source_doi'], 'source_url': sessions[0]['source_url'],
                 'license': 'CC BY 4.0', 'license_evidence': 'Versioned DataCite DOI rights metadata for both source recordings.',
                 'attribution': 'Marshall, J. D.; Aldarondo, D.; Wang, W.; Olveczky, B. P.; Dunn, T. (2021). Rat 7M Videos Subject 5 - Days 1 and 2. Figshare. CC BY 4.0.',
-                'camera': 6, 'feed_name': 'QRAT / ARENA-06', 'native_fps': 120, 'output_fps': 30,
-                'width': 768, 'height': 606, 'duration_seconds': duration, 'sha256': digest, 'bytes': output.stat().st_size,
-                'modifications': '130 consecutive source chunks across two recording days, each day in original frame order. Native temporal rate; no repeated or slowed segment. H.264 768x606 at 30 fps, no audio.',
+                'camera': 6, 'feed_name': 'QRAT / ARENA-06', 'native_fps': CAPTURE_FPS, 'encoded_source_fps': ENCODED_FPS, 'output_fps': CAPTURE_FPS,
+                'pose_sampling_fps': 10,
+                'timing_source': TIMING_SOURCE, 'timestamp_scale': ENCODED_FPS / CAPTURE_FPS,
+                'width': 1328, 'height': 1048, 'duration_seconds': duration, 'sha256': digest, 'bytes': output.stat().st_size,
+                'modifications': '130 unique source chunks across two recording days in frame order. Source packet times and durations multiplied by four to match the original study\'s documented 30 Hz capture timing. Every H.264 frame retained at original resolution, no re-encoding. Seekable parts for delivery; no repeated source segments.',
                 'prerecorded': True, 'scope': 'Two sessions of the same research subject, joined at the documented day boundary; not one uninterrupted experiment.',
-                'sessions': sessions, 'segments': segments}
+                'sessions': sessions, 'segments': segments, 'media': media}
     prior = ROOT/'.data/rat7m-session.mp4'
-    backup = ROOT/'.data/rat7m-s4-d1-session.mp4'
+    backup = ROOT/'.data/rat7m-s5-fast-session.mp4'
     if prior.exists() and not backup.exists(): prior.rename(backup)
     output.replace(prior)
     (ROOT/'models/rat7m-video-provenance.json').write_text(json.dumps(manifest, indent=2)+'\n')

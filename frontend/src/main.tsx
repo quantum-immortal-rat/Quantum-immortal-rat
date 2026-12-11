@@ -7,7 +7,7 @@ import './style.css';
 import savedRecordText from '../public/quantum/latest.json?raw';
 const SAVED_RECORD=decodeRecord(JSON.parse(savedRecordText));
 const RECORD_CACHE='immortal.telemetry.last-good.v1';
-import {parseClock,playbackPhase,savedEpoch,sessionSeconds} from './timeline';
+import {parseClock,playbackPhase,playbackLocation,savedEpoch,sessionSeconds} from './timeline';
 import observation from '../../models/rat7m-video-provenance.json';
 const VIDEO_HASH=observation.sha256;
 const clock=(s:number)=>[Math.floor(s/3600),Math.floor(s/60)%60,Math.floor(s)%60].map(n=>String(n).padStart(2,'0')).join(':');
@@ -36,7 +36,21 @@ function App(){
  const epoch=useRef(savedEpoch((()=>{try{return localStorage;}catch{return null;}})(),Date.now()/1000));
  const serverAnchor=useRef({wall:Date.now()/1000,mono:performance.now()});
  const serverNow=()=>serverAnchor.current.wall+(performance.now()-serverAnchor.current.mono)/1000;
- const alignVideo=()=>{const el=video.current;if(el&&Number.isFinite(el.duration)&&el.duration>0)el.currentTime=playbackPhase(epoch.current,serverNow(),el.duration);};
+ const [partIndex,setPartIndex]=useState(0);
+ const partRef=useRef(0),pendingPhase=useRef<number|null>(null);
+ const alignVideo=()=>{
+  const el=video.current;if(!el)return;
+  const phase=pendingPhase.current??playbackPhase(epoch.current,serverNow(),observation.duration_seconds);
+  pendingPhase.current=null;
+  const target=playbackLocation(observation.media,phase);
+  if(target.index!==partRef.current){pendingPhase.current=phase;partRef.current=target.index;setPartIndex(target.index);setPlaying(false);return;}
+  if(Number.isFinite(el.duration)&&el.duration>0){el.playbackRate=1;el.currentTime=Math.min(target.time,Math.max(0,el.duration-.001));}
+ };
+ const advanceVideo=()=>{
+  const next=(partRef.current+1)%observation.media.length;
+  pendingPhase.current=observation.media[next].start_seconds;
+  partRef.current=next;setPartIndex(next);setPlaying(false);
+ };
  const [now,setNow]=useState(new Date()),[uptime,setUptime]=useState(()=>sessionSeconds(epoch.current,Date.now()/1000)),[time,setTime]=useState(0),[playing,setPlaying]=useState(false),[videoError,setVideoError]=useState('');
  const [experiment,setExperiment]=useState<ReferenceExperiment|null>(SAVED_RECORD.experiment),[loadError,setLoadError]=useState(''),[basis,setBasis]=useState<'z'|'x'>('z');
  const [resultHash,setResultHash]=useState(SAVED_RECORD.hash),[ibmStatus,setIbmStatus]=useState<any>(null);
@@ -53,18 +67,18 @@ function App(){
  useEffect(()=>{
   const abort=new AbortController();const sent=performance.now();
   fetch('/api/observatory',{cache:'no-store',signal:abort.signal}).then(async r=>{if(!r.ok)throw new Error('Clock unavailable');const c=parseClock(await r.json());if(c.video_sha256!==VIDEO_HASH)throw new Error('Clock video mismatch');epoch.current=c.epoch;try{localStorage.setItem('immortal.observatory.epoch.v1',String(c.epoch));}catch{}serverAnchor.current={wall:c.server_time+(performance.now()-sent)/2000,mono:performance.now()};setUptime(sessionSeconds(c.epoch,serverNow()));alignVideo();}).catch(()=>{});
-  const drift=setInterval(()=>{const el=video.current;if(el&&!el.paused&&document.visibilityState==='visible'&&Number.isFinite(el.duration)){const target=playbackPhase(epoch.current,serverNow(),el.duration);if(Math.abs(el.currentTime-target)>1.25)alignVideo();}},5000);
+  const drift=setInterval(()=>{const el=video.current;if(el&&!el.paused&&document.visibilityState==='visible'&&Number.isFinite(el.duration)){const phase=playbackPhase(epoch.current,serverNow(),observation.duration_seconds);const target=playbackLocation(observation.media,phase);if(target.index!==partRef.current||Math.abs(el.currentTime-target.time)>1.25)alignVideo();}},5000);
   return()=>{abort.abort();clearInterval(drift);};
  },[]);
  useEffect(()=>{
   const element=video.current;if(!element)return;
-  const sync=()=>setTime(element.currentTime);
+  const sync=()=>setTime(observation.media[partIndex].start_seconds+element.currentTime);
   let callback=0,timer=0;
-  if('requestVideoFrameCallback' in element){const tick:VideoFrameRequestCallback=(_,metadata)=>{setTime(metadata.mediaTime);callback=element.requestVideoFrameCallback(tick);};callback=element.requestVideoFrameCallback(tick);}
+  if('requestVideoFrameCallback' in element){const tick:VideoFrameRequestCallback=(_,metadata)=>{setTime(observation.media[partIndex].start_seconds+metadata.mediaTime);callback=element.requestVideoFrameCallback(tick);};callback=element.requestVideoFrameCallback(tick);}
   else timer=window.setInterval(sync,33);
   element.addEventListener('seeked',sync);element.addEventListener('loadeddata',sync);
   return()=>{if(callback)element.cancelVideoFrameCallback(callback);clearInterval(timer);element.removeEventListener('seeked',sync);element.removeEventListener('loadeddata',sync);};
- },[]);
+ },[partIndex]);
  useEffect(()=>{
   const controller=new AbortController();
   fetch('/research/rat7m.pose.json?v='+VIDEO_HASH.slice(0,12),{signal:controller.signal}).then(async r=>{if(!r.ok)throw new Error('Reference motion capture unavailable');const p=validatePose(await r.json());if(p.provenance.video_sha256!==VIDEO_HASH)throw new Error('Reference pose belongs to a different recording');setReferencePose(p);}).catch(e=>{if(e.name!=='AbortError')setNotice(e.message);});
@@ -111,7 +125,7 @@ function App(){
  {notice&&<div className="notice" role="status">{notice}<button onClick={()=>setNotice('')} aria-label="Dismiss notification">&#215;</button></div>}
  <section className="observation-toolbar" id="observation"><div><span className="pulse-dot"/><strong>CONTINUITY OBSERVATORY</strong><span className="subtle">SESSION {clock(uptime)}</span></div><div className="mode-label">{specimen?.mode==='immortal'?'INDEPENDENT RUNTIME':'REFERENCE OBSERVATION'} <span className="subtle">/ {model?'MODEL ATTACHED':'UNTRAINED'}</span></div></section>
  <section className="realms" aria-label="Physical and digital observation"><article className="realm"><div className="realm-head"><div className="realm-name"><span className="realm-icon">&#9678;</span><h2>Physical Realm</h2></div><span className="live-badge"><i/>{playing?'OBSERVATION':'CONNECTING'}</span></div><div className="video-stage">
- <video ref={video} src={'/media/rat-session.mp4?v='+VIDEO_HASH.slice(0,12)} poster={'/research/rat7m-poster.png?v='+VIDEO_HASH.slice(0,12)} autoPlay muted loop playsInline disablePictureInPicture disableRemotePlayback controlsList="nodownload noplaybackrate noremoteplayback" tabIndex={-1} aria-label="Rat7M laboratory rat observation" onLoadedMetadata={alignVideo} onContextMenu={e=>e.preventDefault()} onPlaying={()=>{setPlaying(true);setVideoError('');}} onPause={()=>setPlaying(false)} onWaiting={()=>setPlaying(false)} onError={()=>{setPlaying(false);setVideoError('Observation source unavailable. Reload to reconnect.');}}/>
+ <video key={partIndex} ref={video} src={'/media/observation/'+observation.media[partIndex].file+'?v='+VIDEO_HASH.slice(0,12)} poster={'/research/rat7m-poster.png?v='+VIDEO_HASH.slice(0,12)} autoPlay muted playsInline onEnded={advanceVideo} disablePictureInPicture disableRemotePlayback controlsList="nodownload noplaybackrate noremoteplayback" tabIndex={-1} aria-label="Rat7M laboratory rat observation" onLoadedMetadata={alignVideo} onContextMenu={e=>e.preventDefault()} onPlaying={()=>{setPlaying(true);setVideoError('');}} onPause={()=>setPlaying(false)} onWaiting={()=>setPlaying(false)} onError={()=>{setPlaying(false);setVideoError('Observation source unavailable. Reload to reconnect.');}}/>
  <div className="scanlines"/><span className="corner tl"/><span className="corner tr"/><span className="corner bl"/><span className="corner br"/><div className="feed-top"><span className="feed-code">{observationSession.label}</span><time>{utc}</time></div><div className="feed-bottom"><span><i className={playing?'record-dot':'waiting-dot'}/>{videoError?'SOURCE OFFLINE':playing?'OBSERVING':'BUFFERING'}</span></div>{videoError&&<p className="feed-error" role="alert">{videoError}</p>}</div><div className="realm-footer"><span>Authentic laboratory footage</span><span>{clock(observation.duration_seconds)} / 30 FPS</span></div></article>
  <article className="realm"><div className="realm-head"><div className="realm-name"><Atom/><h2>Digital Realm</h2></div><div className="render-tabs"><button className={!wireframe?'active':''} onClick={()=>setWireframe(false)}>SHADED</button><button className={wireframe?'active':''} onClick={()=>setWireframe(true)}>WIRE</button><button onClick={()=>setReset(n=>n+1)} aria-label="Reset rat camera">RESET</button></div></div><div className="digital-stage"><RatScene frame={frame} wireframe={wireframe} modelUrl="/models/rat.glb" resetKey={reset}/><span className="corner tl"/><span className="corner tr"/><span className="corner bl"/><span className="corner br"/><div className="feed-top"><span className="feed-code">SPECIMEN / {specimen?.name||'RAT-001'}</span><span className="model-status">{frame?'VIDEO SYNCHRONIZED':'TRACKING GAP'}</span></div><div className="feed-bottom"><span>{frame?'ESTIMATED 3D / MEASURED HEAD AND SPINE':'NO MEASURED POSE AT THIS TIME'}</span><span>DRAG TO ORBIT / ZOOM</span></div></div><div className="realm-footer"><span>32-bone articulated representation</span><span>ARTIST RIG / CC BY 4.0</span></div></article></section>
  <section className="telemetry-header" id="quantum"><div><p className="eyebrow">QUANTUM INSTRUMENTATION</p><h2>Inside the measurement.</h2></div><span className="source-chip">{experiment?'IBM HARDWARE / PROJECT RESULT':'AWAITING PROJECT HARDWARE RESULT'}</span></section><p className="dataset-note">{experiment?<>Completed IMMORTAL RAT experiment on <strong>{experiment.backend}</strong>. Charts are computed from its verified measurement record.</>:<>No completed IMMORTAL RAT telemetry experiment yet. Charts populate after a project hardware job completes.</>}</p><div className="ibm-connection-strip"><span><i className={ibmFresh?'mini-dot':'waiting-dot'}/>{ibmFresh?'IBM API CONNECTED':'IBM API / '+(ibmStatus?.state||'CHECKING')}</span><span>{ibmStatus?.message||'Keeping the last verified results while checking the connector.'}</span><time>{ibmStatus?.checked_at?'Checked '+new Date(ibmStatus.checked_at).toLocaleTimeString():''}</time></div>

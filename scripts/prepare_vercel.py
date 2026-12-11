@@ -27,10 +27,24 @@ def main():
             shutil.copy2(source, public / name)
     manifest = json.loads((ROOT / 'models/rat7m-video-provenance.json').read_text())
     video = ROOT / '.data/rat7m-session.mp4'
-    if hashlib.sha256(video.read_bytes()).hexdigest() != manifest['sha256']:
+    with video.open('rb') as stream:
+        video_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
+    if video_hash != manifest['sha256']:
         raise ValueError('Video checksum mismatch')
     (public / 'media').mkdir(exist_ok=True)
-    shutil.copy2(video, public / 'media/rat-session.mp4')
+    if manifest.get('media'):
+        (public/'media/observation').mkdir(exist_ok=True)
+        for part in manifest['media']:
+            if Path(part['file']).name != part['file']:
+                raise ValueError('Unsafe playback part path')
+            source = ROOT/'.data/rat7m-playback'/part['file']
+            with source.open('rb') as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if digest != part['sha256']:
+                raise ValueError('Playback part checksum mismatch')
+            shutil.copy2(source, public/'media/observation'/part['file'])
+    else:
+        shutil.copy2(video, public / 'media/rat-session.mp4')
     for name in ['api', 'vercel.json', 'requirements.txt']:
         source = ROOT / 'deploy/vercel' / name
         if source.is_dir():

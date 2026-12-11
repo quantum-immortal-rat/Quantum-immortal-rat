@@ -78,16 +78,27 @@ Rat7M research dataset: DOI 10.6084/m9.figshare.13770565.v1 and
 both recordings. Attribution, original file URLs, MD5 checksums, session offsets
 and the complete video SHA-256 are in `models/rat7m-video-provenance.json`.
 
-The 130 unique segments are joined in frame-index order within each recording
-day, at native timing, then transcoded to 768x606 H.264 at 30 fps. Total duration:
-3,761.23 seconds (62 minutes 41 seconds). The sequence joins two recording days
-of the same subject; it is not one uninterrupted experimental session. No segment
-is repeated or slowed. The camera label is QRAT / ARENA-06 / SESSION 01 or 02.
-The source is a motion-capture arena; the animal wears markers.
+The 130 unique segments remain in frame-index order within each recording day.
+The MP4s carry 120 FPS playback metadata; the original study's Methods / Datasets
+- Rat section documents 30 Hz capture:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8530226/ . The previous 62:41 export
+followed the MP4 timing and therefore appeared four times faster relative to that
+documented capture rate. The corrected program scales packet timestamps and
+packet durations by four, including H.264 timing metadata. It retains all 451,349
+original frames at 1328 x 1048 without re-encoding, rather than slowing the
+previous frame-discarding export. Duration is approximately 15,044.93 seconds
+(4 hours 10 minutes 45 seconds). This is the study's documented capture timing;
+no independent wall-clock timestamps are supplied with these video files.
+
+Delivery uses 26 seekable MP4 parts, with exact boundaries, SHA-256 hashes and
+sizes in the manifest. The player advances through them and loops only after
+the complete program. The sequence joins two recording days of the same subject;
+it is not one uninterrupted experimental session. The camera label identifies
+SESSION 01 or 02. The animal wears motion-capture markers.
 
 Reproduce source discovery, checksums, session timeline and video with
 `python scripts/prepare_long_observation.py`, then prepare matching head/spine
 measurements with `python scripts/prepare_rat7m_pose.py`. The simpler
 `python scripts/reproduce_rat7m.py` re-encodes the pinned manifest's segments.
-The compressed recording remains in ignored `.data/` locally and is staged as a
-public media asset for Vercel. No visitor video-upload option is presented.
+The full recording and delivery parts remain in ignored `.data/` locally; only
+checksum-verified playback parts are staged as public Vercel media assets. No visitor video-upload option is presented.

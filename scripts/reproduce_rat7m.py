@@ -15,11 +15,15 @@ def main():
         if not target.exists():
             response=requests.get(segment['download_url'],timeout=60);response.raise_for_status();target.write_bytes(response.content)
         if hashlib.md5(target.read_bytes()).hexdigest()!=segment['computed_md5']:raise RuntimeError('Source segment checksum mismatch')
-    (folder/'concat.txt').write_text(''.join("file '"+s['name']+"'\n" for s in manifest['segments']))
-    output=ROOT/'.data/rat7m-session.mp4'
-    subprocess.run(['ffmpeg','-f','concat','-safe','0','-i',str(folder/'concat.txt'),'-vf','fps=30,scale=768:-2','-c:v','libx264','-preset','veryfast','-crf','24','-pix_fmt','yuv420p','-an','-movflags','+faststart','-y',str(output)],check=True)
-    print('Output SHA-256:',hashlib.sha256(output.read_bytes()).hexdigest())
-    print('Encoder versions can change file bytes; review and update provenance if necessary.')
+    from prepare_long_observation import render_recording
+    output, media = render_recording(manifest['segments'])
+    with output.open('rb') as stream:
+        digest=hashlib.file_digest(stream,'sha256').hexdigest()
+    print('Output SHA-256:',digest)
+    if digest != manifest['sha256']:
+        raise ValueError('Reproduced video differs from the pinned manifest; review encoder/tool versions')
+    output.replace(ROOT/'.data/rat7m-session.mp4')
+    print('Reproduced corrected 30 Hz video and',len(media),'seekable playback parts.')
 
 
 if __name__=='__main__':main()

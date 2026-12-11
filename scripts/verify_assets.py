@@ -24,6 +24,15 @@ if pose_path.exists():
     assert pose.provenance['video_sha256']==provenance['sha256']
     assert pose.frames[-1].time <= provenance['duration_seconds']
     assert len({segment['name'] for segment in provenance['segments']}) == len(provenance['segments'])
-    assert sum(s['duration_seconds'] for s in provenance.get('sessions', [])) <= provenance['duration_seconds'] + .1
+    assert abs(sum(s['duration_seconds'] for s in provenance.get('sessions', [])) - provenance['duration_seconds']) < .1
+    assert provenance['native_fps'] == provenance['output_fps'] == 30
+    assert provenance['encoded_source_fps'] == 120
+    assert provenance['duration_seconds'] > 15000
+    if long_recording.exists():
+        import subprocess
+        stream=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=nb_frames','-of','json',str(long_recording)]))['streams'][0]
+        assert int(stream['nb_frames']) == sum(p['frames'] for p in provenance['segments'])
+        for part in provenance['media']:
+            assert file_hash(root/'.data/rat7m-playback'/part['file']) == part['sha256']
     assert all(set(f.landmarks)=={'head','spine_front','spine_mid','spine_rear'} for f in pose.frames)
     print('VERIFIED published Rat7M head/spine pose and bounded coverage')

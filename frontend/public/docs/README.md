@@ -74,15 +74,23 @@ See [the cloning protocol](docs/CLONING.md) and [quantum methodology](docs/QUANT
 ## Observation data
 
 The viewer uses Rat7M Subject 5 / Days 1 and 2 / Camera 6: 130 unique source
-segments, 3,761.23 seconds (62 minutes 41 seconds), H.264 at 30 fps. Each session
-keeps its original frame order and temporal rate; the day boundary is documented
-in the public manifest and shown by the camera's session label. The feed is named
-QRAT / ARENA-06. No source segment is repeated or slowed to extend the program.
-Published HeadF/SpineF/SpineM/SpineL labels are projected through each session's
-Camera6 calibration, offset by that session's program start. Missing markers and
-uncovered times remain untracked. Paws and tail are not measured by this adapter.
-Artist-rig depth and anatomy are estimates, not a calibrated 3D reconstruction.
-Source rights, hashes and attribution are in [ASSETS.md](docs/ASSETS.md) and `models/`.
+segments, approximately 4 hours 10 minutes 45 seconds before the program repeats.
+The source MP4s are encoded with 120 FPS timing, but the original study documents
+30 Hz capture. Packet timestamps and durations are multiplied by four to restore
+that documented timing. All 451,349 original frames are retained without
+re-encoding, at 1328 x 1048. The timing reference and distinction between encoded
+and capture rates are preserved in `models/rat7m-video-provenance.json`.
+
+The feed is QRAT / ARENA-06. Each recording day stays in original frame order,
+and its boundary is identified by the session label. Seekable media parts load
+successively, and the full program wraps to its beginning. Refreshes use the
+shared program phase. Published HeadF/SpineF/SpineM/SpineL measurements are
+projected through each session's Camera6 calibration at frame index / 30 seconds,
+then offset by its program start. The viewer samples labels at 10 Hz and
+interpolates short intervals. Missing markers and uncovered times stay untracked.
+Paws and tail are not measured by this adapter. Artist-rig depth and anatomy
+remain estimates. Source rights, hashes and attribution are in
+[ASSETS.md](docs/ASSETS.md) and `models/`.
 
 The elapsed session and playback phase use `models/observatory.json`, not page
 mount time. `/api/observatory` supplies server time; the browser uses a monotonic

@@ -18,6 +18,7 @@
     {"source": "/api/:path*", "destination": "/api/index?route=runtime"}
   ],
   "headers": [
+    {"source": "/media/observation/:path*", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400"}]},
     {"source": "/research/rat7m.pose.json", "headers": [{"key": "Cache-Control", "value": "public, max-age=300"}]},
     {"source": "/media/rat-session.mp4", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400"}]}
   ]

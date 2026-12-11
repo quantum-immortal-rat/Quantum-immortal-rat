@@ -136,6 +136,15 @@ def create_app(settings=None,database=None):
     @app.get('/api/overview',dependencies=[Depends(authorized)])
     def overview():return snapshot()
 
+    @app.get('/media/observation/{filename}')
+    def observation_part(filename:str):
+        manifest=json.loads((project_root/'models/rat7m-video-provenance.json').read_text())
+        if filename not in {part['file'] for part in manifest.get('media',[])}:
+            raise HTTPException(404,'Unknown observation part')
+        path=settings.storage/'rat7m-playback'/filename
+        if not path.exists():raise HTTPException(503,'Observation part is being prepared')
+        return FileResponse(path,media_type='video/mp4')
+
     @app.get('/media/rat-session.mp4')
     def observation_recording():
         path=settings.storage/'rat7m-session.mp4'

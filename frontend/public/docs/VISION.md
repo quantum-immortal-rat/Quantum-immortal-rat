@@ -5,8 +5,10 @@
 `scripts/prepare_rat7m_pose.py` verifies the curated video SHA-256 and the
 published `mocap-s5-d1.mat` and `mocap-s5-d2.mat` MD5 checksums, projects finite HeadF/SpineF/SpineM/SpineL
 markers using Camera6 calibration and lens distortion, and normalizes against
-the native 1328 × 1048 recording. Camera frame indices divided by 120 give the
-original timestamps; labels are never stretched to fill the longer recording.
+the native 1328 × 1048 recording. Camera frame indices divided by the documented 30 Hz capture rate give the
+corrected timestamps. The MP4 encoding metadata says 120 FPS; it is kept as a
+separate provenance field and is not used as the measurement clock. Public pose
+samples are retained at 10 Hz with interpolation across short measured intervals.
 The static viewer loads this public pose automatically, verifies its video hash,
 and samples at decoded video-frame timestamps. Authenticated imported pose takes
 precedence when attached to the matching recording.

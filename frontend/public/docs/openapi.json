@@ -271,7 +271,7 @@
   "info": {
     "description": "Computational behavior preservation. No consciousness-transfer, biological immortality, or quantum-advantage claim.",
     "title": "Quantum Immortal Rat ($QRAT)",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -1339,6 +1339,43 @@
           }
         ],
         "summary": "Import Pose"
+      }
+    },
+    "/media/observation/{filename}": {
+      "get": {
+        "operationId": "observation_part_media_observation__filename__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "schema": {
+              "title": "Filename",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Observation Part"
       }
     },
     "/media/rat-session.mp4": {
