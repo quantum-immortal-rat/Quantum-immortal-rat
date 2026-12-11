@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     env: str = 'development'
     database_url: str = 'sqlite:///.data/immortal.db'
     storage: Path = Path('.data')
+    project_root: Path = Path('.')
     api_token: SecretStr = SecretStr('')
     allowed_origins: list[str] = ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:8080']
     import_hosts: list[str] = []

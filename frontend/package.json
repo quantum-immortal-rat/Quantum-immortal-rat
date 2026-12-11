@@ -1,1 +1,26 @@
-{"name":"@immortal-rat/frontend","private":true,"version":"0.1.0","type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"tsc --noEmit && vite build","test":"vitest run"},"dependencies":{"react":"19.3.1","react-dom":"19.3.1","three":"0.187.0","@react-three/fiber":"9.8.2","@react-three/drei":"10.7.9"},"devDependencies":{"vite":"8.4.2","typescript":"^5.9.3","@types/react":"^19.2.0","@types/react-dom":"^19.2.0","@types/three":"^0.183.0","vitest":"5.1.2"}}
+{
+  "name": "@immortal-rat/frontend",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/drei": "10.7.9"
+  },
+  "devDependencies": {
+    "vite": "8.4.2",
+    "typescript": "^5.9.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.183.0",
+    "vitest": "5.1.2"
+  }
+}

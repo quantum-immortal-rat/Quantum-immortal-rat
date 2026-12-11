@@ -95,7 +95,7 @@ def test_consumption_is_atomic_and_clones_never_reuse_bits(lab,tmp_path):
     checkpoint=settings.storage/'models/test.pt';manifest,metrics=train([{'video_id':'test','pose_path':str(source),'annotations':[{'start':0,'end':22,'state':'walking','reviewed':True}]}],checkpoint,epochs=1,window=4)
     with db.session() as s:
         m=LearnedModel(name='test-only',path=str(checkpoint),sha256=file_hash(checkpoint),manifest=manifest,metrics=metrics);s.add(m);s.flush()
-        rats=[Specimen(name='a',model_id=m.id,mode='immortal',state={}),Specimen(name='b',model_id=m.id,mode='immortal',state={})];s.add_all(rats);s.flush();ids=[r.id for r in rats]
+        parent=Specimen(name='test-parent',model_id=m.id,mode='mirror',state={});s.add(parent);s.flush();parent_id=parent.id
         from verification.hashing import canonical, digest
         from quantum.sampling import extract
         memory=['00000000','11111111']*64
@@ -104,6 +104,10 @@ def test_consumption_is_atomic_and_clones_never_reuse_bits(lab,tmp_path):
         j=QuantumJob(remote_id='TEST-FIXTURE-NOT-A-QPU',kind='hadamard',qubits=8,shots=128,status='completed',source='ibm-hardware',raw_path=str(rawpath),result_hash=digest(raw),metadata_json={'TEST_ONLY':'No real hardware claim; DB transaction fixture'})
         s.add(j);s.flush()
         for i,bit in enumerate(extract(memory)[:100]):s.add(QuantumBit(job_id=j.id,offset=i,**bit))
+    cohort=c.post('/api/specimens/'+parent_id+'/clones',headers=h,json={'count':2,'name_prefix':'test-quantum','mode':'immortal','request_id':'test-quantum-cohort'})
+    assert cohort.status_code==201,cohort.text
+    clones=cohort.json()['clones'];ids=[r['id'] for r in clones]
+    assert all(r['mode']=='immortal' and r['parent_id']==parent_id for r in clones)
     for id in ids:assert not step(db,id).get('paused',False)
     audit=c.get('/api/quantum/consumption',headers=h).json();assert audit['consumed']>0
     streams={id:{b['id'] for b in audit['measurements'] if b['specimen_id']==id} for id in ids}

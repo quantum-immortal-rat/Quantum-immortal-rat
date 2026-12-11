@@ -43,6 +43,11 @@ releases; resetting it intentionally starts a new observatory session.
 
 ## Full stack
 
+Run commands from the project directory or set `IMMORTAL_PROJECT_ROOT` to its
+absolute path. The API resolves licensed assets, observatory configuration and
+built frontend against this root even when Python code is installed into
+site-packages. The Docker backend uses `/app` as its working directory.
+
 Use `docker compose up --build -d` after replacing `.env.example` placeholders.
 Compose runs PostgreSQL 18, a non-root Python API, one non-root Python worker and
 an Nginx frontend/proxy. PostgreSQL and storage are separate persistent volumes.

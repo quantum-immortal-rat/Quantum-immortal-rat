@@ -16,7 +16,7 @@ from quantum.hardware import service
 from quantum.telemetry_record import normalize,FILES
 from verification.hashing import canonical
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Settings().project_root.resolve()
 TAG='IMMORTAL-RAT-TELEMETRY-v1'
 
 

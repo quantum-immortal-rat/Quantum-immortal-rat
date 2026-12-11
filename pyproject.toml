@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "immortal-rat"
-version = "0.1.0"
+version = "0.2.0"
 description = "A transparent laboratory for computational rat behavior, motion and hardware quantum sampling"
 requires-python = ">=3.11"
 license = "MIT"

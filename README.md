@@ -3,7 +3,8 @@
 A reproducible laboratory for timestamped rat motion, conditional behavioral
 models, and auditable classical branches sampled with IBM quantum measurements.
 
-**Observatory:** https://immortal-rat.vercel.app
+**Observatory:** https://immortal-rat.vercel.app  
+**Source:** https://github.com/quantum-immortal-rat/Quantum-immortal-rat
 
 The preserved object is a computational state: a measured motion history,
 model checkpoint, branch lineage, generated decisions and their source records.

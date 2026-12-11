@@ -71,6 +71,7 @@ class EventInput(BaseModel):
 
 def create_app(settings=None,database=None):
     settings=settings or Settings();database=database or Database(settings.database_url)
+    project_root=settings.project_root.resolve()
     settings.storage.mkdir(parents=True,exist_ok=True)
     @asynccontextmanager
     async def lifespan(app):
@@ -80,7 +81,7 @@ def create_app(settings=None,database=None):
                 rat=Specimen(name='RAT-001',state={});s.add(rat);s.flush()
                 append_event(s,rat,'created',{'name':rat.name,'source':'new specimen; no trained behavior attached'})
         yield
-    app=FastAPI(title='IMMORTAL RAT',version='0.1.0',lifespan=lifespan,
+    app=FastAPI(title='Quantum Immortal Rat ($QRAT)',version='0.2.0',lifespan=lifespan,
                 description='Computational behavior preservation. No consciousness-transfer, biological immortality, or quantum-advantage claim.')
     app.state.settings=settings;app.state.database=database
     app.add_middleware(CORSMiddleware,allow_origins=settings.allowed_origins,allow_methods=['GET','POST','PUT'],allow_headers=['Authorization','Content-Type'])
@@ -129,7 +130,7 @@ def create_app(settings=None,database=None):
 
     @app.get('/api/observatory')
     def observatory_clock():
-        path=Path(__file__).resolve().parents[1]/'models/observatory.json'
+        path=project_root/'models/observatory.json'
         return JSONResponse({**json.loads(path.read_text()),'server_time':time.time()},headers={'Cache-Control':'no-store'})
 
     @app.get('/api/overview',dependencies=[Depends(authorized)])
@@ -273,7 +274,7 @@ def create_app(settings=None,database=None):
         }
         if recording not in references:raise HTTPException(422,'Only the curated original reference recording is available')
         filename,manifest,stored,name,source_url,license=references[recording]
-        root=Path(__file__).resolve().parents[1]
+        root=project_root
         source=settings.storage/filename if recording=='rat7m' else root/'frontend/public/research'/filename
         if not source.exists():raise HTTPException(503,'Curated recording is unavailable; reproduce it into the configured storage directory')
         provenance=json.loads((root/'models'/manifest).read_text(encoding='utf-8'))
@@ -393,7 +394,7 @@ def create_app(settings=None,database=None):
                 await ws.send_json(await run_in_threadpool(snapshot));await asyncio.sleep(1)
         except (WebSocketDisconnect,asyncio.TimeoutError,RuntimeError):return
 
-    dist=Path(__file__).resolve().parents[1]/'dist'
+    dist=project_root/'dist'
     if dist.exists():app.mount('/',StaticFiles(directory=dist,html=True),name='frontend')
     return app
 
