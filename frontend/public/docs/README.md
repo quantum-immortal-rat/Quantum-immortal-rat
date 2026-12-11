@@ -73,13 +73,16 @@ See [the cloning protocol](docs/CLONING.md) and [quantum methodology](docs/QUANT
 
 ## Observation data
 
-The viewer uses Rat7M Subject 4 / Day 1 / Camera 6: 33 consecutive source segments,
-959.5 seconds, H.264 at 30 fps. Published HeadF/SpineF/SpineM/SpineL labels are
-projected through Camera6 calibration. Labels span 4.48?499.40 seconds, with the
-first valid body marker at 8.33 seconds. Missing time remains untracked. Paws and
-tail are not measured by this reference adapter. Artist-rig depth and anatomy are
-estimates, not a calibrated 3D reconstruction. Source rights, hashes and
-attribution are in [ASSETS.md](docs/ASSETS.md) and `models/`.
+The viewer uses Rat7M Subject 5 / Days 1 and 2 / Camera 6: 130 unique source
+segments, 3,761.23 seconds (62 minutes 41 seconds), H.264 at 30 fps. Each session
+keeps its original frame order and temporal rate; the day boundary is documented
+in the public manifest and shown by the camera's session label. The feed is named
+QRAT / ARENA-06. No source segment is repeated or slowed to extend the program.
+Published HeadF/SpineF/SpineM/SpineL labels are projected through each session's
+Camera6 calibration, offset by that session's program start. Missing markers and
+uncovered times remain untracked. Paws and tail are not measured by this adapter.
+Artist-rig depth and anatomy are estimates, not a calibrated 3D reconstruction.
+Source rights, hashes and attribution are in [ASSETS.md](docs/ASSETS.md) and `models/`.
 
 The elapsed session and playback phase use `models/observatory.json`, not page
 mount time. `/api/observatory` supplies server time; the browser uses a monotonic

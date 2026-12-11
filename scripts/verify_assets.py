@@ -14,7 +14,7 @@ long_recording=root/'.data/rat7m-session.mp4'
 if long_recording.exists():
     provenance=json.loads((root/'models/rat7m-video-provenance.json').read_text())
     assert file_hash(long_recording)==provenance['sha256']
-    print('VERIFIED continuous Rat7M media')
+    print('VERIFIED long Rat7M observation media')
 
 pose_path=root/'frontend/public/research/rat7m.pose.json'
 if pose_path.exists():
@@ -22,6 +22,8 @@ if pose_path.exists():
     pose=PoseSequence.model_validate_json(pose_path.read_text())
     provenance=json.loads((root/'models/rat7m-video-provenance.json').read_text())
     assert pose.provenance['video_sha256']==provenance['sha256']
-    assert pose.frames[-1].time < 500  # Published labels never fill the unlabeled remainder.
+    assert pose.frames[-1].time <= provenance['duration_seconds']
+    assert len({segment['name'] for segment in provenance['segments']}) == len(provenance['segments'])
+    assert sum(s['duration_seconds'] for s in provenance.get('sessions', [])) <= provenance['duration_seconds'] + .1
     assert all(set(f.landmarks)=={'head','spine_front','spine_mid','spine_rear'} for f in pose.frames)
     print('VERIFIED published Rat7M head/spine pose and bounded coverage')

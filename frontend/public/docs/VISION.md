@@ -3,7 +3,7 @@
 ## Automatic reference playback
 
 `scripts/prepare_rat7m_pose.py` verifies the curated video SHA-256 and the
-published `mocap-s4-d1.mat` MD5, projects finite HeadF/SpineF/SpineM/SpineL
+published `mocap-s5-d1.mat` and `mocap-s5-d2.mat` MD5 checksums, projects finite HeadF/SpineF/SpineM/SpineL
 markers using Camera6 calibration and lens distortion, and normalizes against
 the native 1328 × 1048 recording. Camera frame indices divided by 120 give the
 original timestamps; labels are never stretched to fill the longer recording.
@@ -11,9 +11,10 @@ The static viewer loads this public pose automatically, verifies its video hash,
 and samples at decoded video-frame timestamps. Authenticated imported pose takes
 precedence when attached to the matching recording.
 
-Coverage is 4.48–499.40 seconds with missing markers; the first usable body
-marker is at 8.33 seconds. Uncovered times display TRACKING GAP and retain the
-last root transform. Confidence 1 here means a finite published marker, not a
+Each session's native label timestamps are offset by its start in the video
+program. Missing markers and uncovered times display TRACKING GAP and retain the
+last root transform. An empty boundary frame prevents cross-session interpolation.
+Confidence 1 here means a finite published marker, not a
 detector probability. HeadF is a head marker, not the nose. No paw or tail
 positions are inferred from limb markers. This release uses projected 2D
 head/spine positions to move an artist rig; it does not reproduce full 3D anatomy.

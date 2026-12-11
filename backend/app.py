@@ -274,7 +274,7 @@ def create_app(settings=None,database=None):
     def register_reference(recording:str='short'):
         references={
             'short':('rat-session.mp4','research-video-provenance.json','reference-rat.mp4','eLife laboratory rat - prerecorded','https://doi.org/10.7554/eLife.74929','CC BY 4.0; Martinez et al.; Video 1'),
-            'rat7m':('rat7m-session.mp4','rat7m-video-provenance.json','reference-rat7m.mp4','Rat7M S4/D1 Camera6','https://doi.org/10.6084/m9.figshare.13767502.v1','CC BY 4.0; Marshall et al.; Rat7M'),
+            'rat7m':('rat7m-session.mp4','rat7m-video-provenance.json','reference-rat7m.mp4','Rat7M S5/D1+D2 Camera6','https://doi.org/10.6084/m9.figshare.13770565.v1','CC BY 4.0; Marshall et al.; Rat7M'),
         }
         if recording not in references:raise HTTPException(422,'Only the curated original reference recording is available')
         filename,manifest,stored,name,source_url,license=references[recording]

@@ -174,7 +174,7 @@ def test_shared_observatory_clock_has_stable_epoch(lab):
     c,db,settings,h=lab
     a=c.get('/api/observatory').json();b=c.get('/api/observatory').json()
     assert a['epoch']==b['epoch'] and b['server_time']>=a['server_time']
-    assert a['duration']==959.5 and len(a['video_sha256'])==64
+    assert a['duration']>3600 and len(a['video_sha256'])==64
 
 
 def test_clone_cohort_idempotency_lineage_and_atomic_preconditions(lab):

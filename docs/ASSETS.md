@@ -72,20 +72,22 @@ recorded in models/rat7m-video-provenance.json.
 
 ## Current long observation: Rat7M
 
-The displayed source is now Subject 4, Day 1, camera 6, from the versioned Rat7M
-research dataset, DOI 10.6084/m9.figshare.13767502.v1. Versioned DataCite rights
-metadata confirms CC BY 4.0. Attribution, source file URLs and MD5 checksums are
-recorded in models/rat7m-video-provenance.json.
+The displayed source is Subject 5, Days 1 and 2, camera 6, from the versioned
+Rat7M research dataset: DOI 10.6084/m9.figshare.13770565.v1 and
+10.6084/m9.figshare.13769833.v1. DataCite rights metadata confirms CC BY 4.0 for
+both recordings. Attribution, original file URLs, MD5 checksums, session offsets
+and the complete video SHA-256 are in `models/rat7m-video-provenance.json`.
 
-The 33 consecutive segments are joined in original frame-index order at their
-native timing, then transcoded to 768x606 H.264 at 30 fps. Duration: 959.5 seconds
-(15 minutes 59.5 seconds). No segment is repeated or slowed to extend duration.
-There are no editorial caption overlays in inspected frames at 10, 300, 600, 750
-and 900 seconds. The original experiment includes lighting changes; the final
-portion is darker. The animal wears motion-capture markers. This footage is not
-the original eLife specimen. Published head/spine markers drive the artist rig
-within the label coverage described in VISION.md.
+The 130 unique segments are joined in frame-index order within each recording
+day, at native timing, then transcoded to 768x606 H.264 at 30 fps. Total duration:
+3,761.23 seconds (62 minutes 41 seconds). The sequence joins two recording days
+of the same subject; it is not one uninterrupted experimental session. No segment
+is repeated or slowed. The camera label is QRAT / ARENA-06 / SESSION 01 or 02.
+The source is a motion-capture arena; the animal wears markers.
 
-Reproduce with python scripts/reproduce_rat7m.py. The compressed recording lives
-in ignored .data/ locally and as a public static media asset on Vercel.
-No video upload option is presented to visitors.
+Reproduce source discovery, checksums, session timeline and video with
+`python scripts/prepare_long_observation.py`, then prepare matching head/spine
+measurements with `python scripts/prepare_rat7m_pose.py`. The simpler
+`python scripts/reproduce_rat7m.py` re-encodes the pinned manifest's segments.
+The compressed recording remains in ignored `.data/` locally and is staged as a
+public media asset for Vercel. No visitor video-upload option is presented.
