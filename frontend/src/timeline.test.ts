@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {sessionSeconds,playbackPhase,playbackLocation,savedEpoch,parseClock} from './timeline';
+import observation from '../../models/rat7m-video-provenance.json';
 describe('persistent observatory clock',()=>{
  it('keeps the session and video phase through refresh and across visitors',()=>{
   const epoch=1000,duration=959.5;
@@ -22,4 +23,14 @@ describe('persistent observatory clock',()=>{
   expect(playbackLocation(parts,800)).toEqual({index:0,time:0});
   expect(playbackLocation(parts,1450)).toEqual({index:1,time:50});
  });
+ it('advances through every real decimal MP4 boundary without bouncing to the preceding clip',()=>{
+  const parts=observation.media,duration=parts.at(-1)!.start_seconds+parts.at(-1)!.duration_seconds;
+  for(const cycle of [0,1,3,50])for(let i=0;i<parts.length;i++){
+   const target=playbackLocation(parts,cycle*duration+parts[i].start_seconds);
+   expect(target.index).toBe(i);expect(target.time).toBeCloseTo(0,7);
+   if(i){expect(playbackLocation(parts,parts[i].start_seconds-.001).index).toBe(i-1);expect(playbackLocation(parts,parts[i].start_seconds+.001).index).toBe(i);}
+  }
+  expect(playbackLocation(parts,duration)).toEqual({index:0,time:0});
+ });
+ it('rejects nonfinite playback time',()=>{expect(()=>playbackLocation(observation.media,NaN)).toThrow('Invalid observation time');});
 });
