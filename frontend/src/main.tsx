@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import RatScene from './RatScene';
+import ProjectLinks from './ProjectLinks';
 import {decodeMotion,sampleMotion,validateMotionManifest,MotionBuffer,MotionManifest} from './motion3d';
 import {samplePose,validatePose,bodyTransform,PoseSequence} from './pose';
 import {correlation,counts,convergence,chshValue,decodeRecord,verifyRecord,recordTime,basisAgreement,HardwareRecord,ReferenceExperiment} from './telemetry';
@@ -154,7 +155,7 @@ function App(){
  const calibration=fullBody&&matchCamera?motionManifest?.cameras?.find(c=>time>=c.start_seconds&&time<c.start_seconds+c.duration_seconds):undefined;
  const utc=now.toISOString().slice(11,19)+' UTC';
  return <div className="app-shell"><aside className="rail"><a href="#" className="rail-brand" aria-label="Immortal Rat home"><Atom/></a><nav aria-label="Laboratory navigation"><a href="#observation" title="Observation"><span className="rail-icon">&#9678;</span>Observe</a><a href="#quantum" title="Quantum telemetry"><span className="rail-icon">&#8767;</span>Quantum</a><a href="#provenance" title="Provenance"><span className="rail-icon">&#9638;</span>Records</a></nav><span className="rail-bottom">IR / QL</span></aside>
- <div className="lab"><header><a href="#" className="brand">QUANTUM IMMORTAL<span>RAT</span><small>$QRAT / BEHAVIOR LAB</small></a><div className="header-right"><span className="system-status"><i/>OBSERVATORY ONLINE</span><time>{utc}</time><button className="operator-button" onClick={()=>setModal(true)}>{connected?'RUNTIME CONNECTED':'CONNECT RUNTIME'}</button></div></header><main>
+ <div className="lab"><ProjectLinks/><header><a href="#" className="brand">QUANTUM IMMORTAL<span>RAT</span><small>$QRAT / BEHAVIOR LAB</small></a><div className="header-right"><span className="system-status"><i/>OBSERVATORY ONLINE</span><time>{utc}</time><button className="operator-button" onClick={()=>setModal(true)}>{connected?'RUNTIME CONNECTED':'CONNECT RUNTIME'}</button></div></header><main>
  <section className="hero"><div><div className="eyebrow"><span className="tiny-line"/>BIOLOGICAL SIGNAL. DIGITAL CONTINUITY.</div><h1>The body is temporary.<br/><em>The data is eternal.</em></h1><p>A window into a physical life. A persistent digital representation.<br/>An experiment at the intersection of behavior and quantum measurement.</p><div className="hero-tags"><span>RATTUS NORVEGICUS</span><span>IBM QUANTUM HARDWARE</span><span>OPEN SCIENCE</span></div></div><Orb/></section>
  {notice&&<div className="notice" role="status">{notice}<button onClick={()=>setNotice('')} aria-label="Dismiss notification">&#215;</button></div>}
  <section className="observation-toolbar" id="observation"><div><span className="pulse-dot"/><strong>CONTINUITY OBSERVATORY</strong><span className="subtle">SESSION {clock(uptime)}</span></div><div className="mode-label">{specimen?.mode==='immortal'?'INDEPENDENT RUNTIME':'REFERENCE OBSERVATION'} <span className="subtle">/ {model?'MODEL ATTACHED':'UNTRAINED'}</span></div></section>
