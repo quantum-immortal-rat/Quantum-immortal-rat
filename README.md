@@ -3,7 +3,7 @@
 A reproducible laboratory for timestamped rat motion, conditional behavioral
 models, and auditable classical branches sampled with IBM quantum measurements.
 
-**Observatory:** https://immortal-rat.vercel.app
+**Observatory:** https://qrat.life
 
 **Source:** https://github.com/quantum-immortal-rat/Quantum-immortal-rat
 

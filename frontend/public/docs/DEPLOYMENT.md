@@ -2,7 +2,7 @@
 
 ## Vercel deployment
 
-The public observation dashboard is hosted at https://immortal-rat.vercel.app.
+The public observation dashboard is hosted at https://qrat.life.
 The physical panel is a camera placeholder with no active broadcast and no
 prerecorded playback. The digital panel replays archived Rat7M 3D motion on the
 licensed rig; it is not synchronized to a live animal. The dashboard also includes
