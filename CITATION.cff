@@ -2,8 +2,12 @@ cff-version: 1.2.0
 message: "Cite this software and separately cite the research datasets and licensed model in docs/ASSETS.md."
 title: "Quantum Immortal Rat ($QRAT)"
 authors:
-  - name: "Quantum Immortal Rat contributors"
+  - type: organization
+    name: "Quantum Immortal Rat contributors"
 type: software
-version: 0.2.1
+version: 0.2.2
 license: MIT
 abstract: "A computational laboratory for measured rat motion, conditional classical branches, finite IBM hardware measurement consumption and offline audit replay."
+date-released: 2026-12-14
+repository-code: "https://github.com/quantum-immortal-rat/Quantum-immortal-rat"
+url: "https://qrat.life"

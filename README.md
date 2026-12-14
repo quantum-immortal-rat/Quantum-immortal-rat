@@ -214,3 +214,9 @@ toward the floor while preserving the measured forward direction and pitch.
 Collapsed or nearly parallel marker axes retain the previous reliable rotation.
 This visual constraint does not alter source measurements or reconstruct genuine
 rolling behavior. Rearing remains supported.
+
+## Research release
+
+See [the research report](docs/RESEARCH-PACKAGE.md) for methods, scope, limitations
+and offline reproduction. The release is experimental software, not peer reviewed.
+Run `python scripts/research_verify.py` for offline checks without credentials.
