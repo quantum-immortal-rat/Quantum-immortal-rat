@@ -20,3 +20,5 @@
 @media(max-width:1100px){.project-contract{margin-left:0;flex:1;justify-content:space-between}.project-links{gap:8px}.project-social{padding:9px 11px}}
 @media(max-width:850px){.project-contract{flex-basis:100%}.project-social{flex:1}}
 @media(max-width:520px){.project-contract{display:grid;grid-template-columns:1fr auto;gap:7px 10px;padding:10px 12px}.contract-label{grid-column:1;grid-row:1}.contract-copy{grid-column:2;grid-row:1}.contract-address{grid-column:1/-1;grid-row:2;font-size:13px}.project-links{padding:10px 0}}
+
+.live-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;box-sizing:border-box;background:radial-gradient(ellipse at center,#17281e,#080f0b);color:#8fae9a}.live-placeholder h3{font-size:22px;font-weight:500;color:#d4e8db;margin:20px 0 10px}.live-placeholder p{max-width:330px;font-size:14px;line-height:1.7;margin:0 0 16px}.live-placeholder>span{font:12px var(--mono);color:#a5b5a9;line-height:1.6}.live-placeholder svg{flex-shrink:0;opacity:.7}

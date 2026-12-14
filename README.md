@@ -16,7 +16,8 @@ quantum state cloning, or a quantum computational advantage.
 
 | Capability | Public Vercel observatory | Full FastAPI + PostgreSQL + worker |
 |---|---|---|
-| Prerecorded Rat7M video and licensed rig | Available | Available after media reproduction |
+| Live physical camera | Placeholder; no broadcast configured | Requires an actual camera integration |
+| Archived Rat7M motion and licensed rig | Measured reference replay | Available after media reproduction |
 | Body, head and limb synchronization | Published 3D markers, with gaps | Same reference; imported 2D poses supported |
 | Session and playback after refresh | Shared persistent epoch | Same clock contract |
 | IBM connection / project telemetry | Server-only, read-only SDK | Read-only connector and worker |
@@ -73,7 +74,12 @@ See [the cloning protocol](docs/CLONING.md) and [quantum methodology](docs/QUANT
 
 ## Observation data
 
-The viewer uses Rat7M Subject 5 / Days 1 and 2 / Camera 6: 130 unique source
+The physical panel is a live-camera placeholder. No prerecorded video is played
+or presented as live. The digital reference independently replays archived motion;
+it is not a live digital twin. Quantum charts describe separate completed QPU
+experiments and do not measure biological quantum effects.
+
+The archived reference uses Rat7M Subject 5 / Days 1 and 2 / Camera 6: 130 unique source
 segments, approximately 4 hours 10 minutes 45 seconds before the program repeats.
 The source MP4s are encoded with 120 FPS timing, but the original study documents
 30 Hz capture. Packet timestamps and durations are multiplied by four to restore
@@ -81,12 +87,11 @@ that documented timing. All 451,349 original frames are retained without
 re-encoding, at 1328 x 1048. The timing reference and distinction between encoded
 and capture rates are preserved in `models/rat7m-video-provenance.json`.
 
-The feed is QRAT / ARENA-06. Each recording day stays in original frame order,
-and its boundary is identified by the session label. Seekable media parts load
-successively, and the full program wraps to its beginning. Refreshes use the
+The archived dataset is QRAT / ARENA-06. Each recording day stays in original frame order,
+and its boundary is identified by the session label. Motion parts load successively, and the archive clock wraps to its beginning. Refreshes use the
 shared program phase. The digital rat now fits 18 published 3D surface markers
 on its head, spine, shoulders, elbows, distal arms, hips, knees and shins at the
-video's 30 Hz clock. Root height, upright posture, head orientation and four limb
+archive's 30 Hz clock. Root height, upright posture, head orientation and four limb
 chains follow the measured 3D data. Missing points remain missing; missing torso
 frames retain the last fitted pose. There is no generated walk or idle loop.
 

@@ -3,8 +3,12 @@
 ## Vercel deployment
 
 The public observation dashboard is hosted at https://immortal-rat.vercel.app.
-It includes the complete Rat7M video, the licensed rig, timestamped body/head/limb 3D
-motion labels, verified project charts and a read-only server-side IBM reader.
+The physical panel is a camera placeholder with no active broadcast and no
+prerecorded playback. The digital panel replays archived Rat7M 3D motion on the
+licensed rig; it is not synchronized to a live animal. The dashboard also includes
+verified project charts and a read-only server-side IBM reader.
+Existing archived media reproduction/staging remains available for research;
+those files are not loaded by the physical panel.
 IBM refresh runs on demand and caches reads for 30 seconds. It never submits a
 job. It only displays newly completed six-setting jobs tagged
 `IMMORTAL-RAT-TELEMETRY-v1`; unrelated IBM experiments remain separate.
