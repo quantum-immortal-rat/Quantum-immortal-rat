@@ -86,6 +86,10 @@ def make_pdf(path, commit, version):
     blocks=re.split(r'\n\s*\n',text.strip())
     page_sections={'## Data and methods','### Quantum measurement record','## Reproduction','## Validation and unresolved work','## References'}
     for block in blocks:
+        if re.match(r'^1\. ', block):
+            for reference in re.split(r'\n(?=\d+\. )', block):
+                story.append(Paragraph(escape(' '.join(reference.splitlines())), styles['ReportBody']))
+            continue
         if block in page_sections:story.append(PageBreak())
         if block.startswith('# '):
             story.append(Paragraph('QRAT<br/>Research Software Package',styles['Title']))
