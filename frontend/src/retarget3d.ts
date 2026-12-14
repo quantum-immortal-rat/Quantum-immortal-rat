@@ -12,10 +12,23 @@ export const LIMBS=[
 export const MARKER_LINKS=[['head_front','head_back'],['head_back','head_left'],['head_left','head_front'],['head_back','spine_front'],['spine_front','spine_mid'],['spine_mid','spine_rear'],['hip_left','hip_right'],['shoulder_left','shoulder_right'],...LIMBS.flatMap(l=>[[l[0],l[1]],[l[1],l[2]]])];
 const vec=(p:WorldPoint|undefined|null)=>p&&p.confidence>=.5?new Vector3(p.x,p.y,p.z):null;
 const mid=(a:Vector3|null,b:Vector3|null)=>a&&b?a.clone().add(b).multiplyScalar(.5):null;
+/** Rendering constraint for uncertain marker fits, not a correction to measured data.
+ * Keep the last reliable orientation for collapsed axes; disambiguate body roll.
+ * Pitch is unconstrained so genuine rearing and nose-down movement remain visible.
+ */
 function orientation(side:Vector3,forward:Vector3,fallback:Quaternion){
- const x=side.clone().normalize(),z=forward.clone().addScaledVector(x,-forward.dot(x)).normalize();
- if(x.lengthSq()<.5||z.lengthSq()<.5)return fallback.clone();
- const y=z.clone().cross(x).normalize();z.copy(x).cross(y).normalize();
+ if(![...side.toArray(),...forward.toArray()].every(Number.isFinite)||side.lengthSq()<1e-10||forward.lengthSq()<1e-10)return fallback.clone();
+ const x=side.clone().normalize(),z=forward.clone().normalize();
+ z.addScaledVector(x,-z.dot(x));
+ // Nearly parallel marker axes cannot define a reliable body plane.
+ if(z.lengthSq()<.0025)return fallback.clone();
+ z.normalize();
+ const y=z.clone().cross(x).normalize();
+ // Surface-marker laterality can imply a half-turn about the body axis.
+ // Keep the measured forward/pitch and choose the floor-facing belly instead.
+ // This is a presentation constraint: genuine rolling is not reconstructed.
+ if(y.y<0){x.negate();y.negate();}
+ z.copy(x).cross(y).normalize();
  return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x,y,z));
 }
 export function createRig3D(scene:Object3D):Rig3D{

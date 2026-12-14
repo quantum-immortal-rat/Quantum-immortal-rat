@@ -22,6 +22,37 @@ async function rig(){
  return {rig,group,scene:gltf.scene};
 }
 describe('measured 3D motion on the actual licensed rat skeleton',()=>{
+ it('retains a reliable orientation when the hip axis reverses, including on the first frame',async()=>{
+  for(const retarget of [retarget3D]){
+   const {rig:r,group}=await rig();
+   const normal=structuredClone(fixture.frames[0]) as Frame;
+   retarget(r,group,normal,fixture.torso_length_m);
+   const reliable=group.quaternion.clone();
+   const inverted=structuredClone(normal);inverted.time+=.033;
+   [inverted.world!.hip_left,inverted.world!.hip_right]=[inverted.world!.hip_right,inverted.world!.hip_left];
+   retarget(r,group,inverted,fixture.torso_length_m);
+   expect(group.quaternion.angleTo(reliable)).toBeLessThan(1e-7);
+   expect(new Vector3(0,1,0).applyQuaternion(group.quaternion).y).toBeGreaterThanOrEqual(0);
+   const fresh=await rig();retarget(fresh.rig,fresh.group,inverted,fixture.torso_length_m);
+   expect(new Vector3(0,1,0).applyQuaternion(fresh.group.quaternion).y).toBeGreaterThanOrEqual(0);
+  }
+ });
+ it('holds orientation for nearly collinear axes and recovers for measured rearing',async()=>{
+  for(const retarget of [retarget3D]){
+   const {rig:r,group}=await rig();
+   const normal=structuredClone(fixture.frames[0]) as Frame;
+   retarget(r,group,normal,fixture.torso_length_m);const reliable=group.quaternion.clone();
+   const collapsed=structuredClone(normal);collapsed.time+=.033;
+   const w=collapsed.world!,l=w.hip_left!,h=w.hip_right!;
+   const center=new Vector3(l.x+h.x,l.y+h.y,l.z+h.z).multiplyScalar(.5);
+   const side=new Vector3(l.x-h.x,l.y-h.y,l.z-h.z).normalize().multiplyScalar(.1);
+   for(const key of ['shoulder_left','shoulder_right'])w[key]={x:center.x+side.x,y:center.y+side.y+.000001,z:center.z+side.z,confidence:1};
+   retarget(r,group,collapsed,fixture.torso_length_m);
+   expect(group.quaternion.angleTo(reliable)).toBeLessThan(1e-7);
+   retarget(r,group,fixture.frames[1] as Frame,fixture.torso_length_m);
+   expect(new Vector3(0,0,1).applyQuaternion(group.quaternion).y).toBeGreaterThan(.7);
+  }
+ });
  it('places both arms and both legs at their measured surface-marker targets',async()=>{
   const {rig:r,group,scene}=await rig();
   for(const f of fixture.frames){

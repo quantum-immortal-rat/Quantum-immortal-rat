@@ -206,3 +206,11 @@ and container launch require their respective environments.
 Code is MIT licensed. The third-party video and rat model retain their CC BY 4.0
 licenses and attribution. See [security](SECURITY.md),
 [contributing](CONTRIBUTING.md), and [reproducibility](docs/REPRODUCIBILITY.md).
+
+### Orientation fitting limits
+
+The display resolves ambiguous marker-derived roll by keeping the belly oriented
+toward the floor while preserving the measured forward direction and pitch.
+Collapsed or nearly parallel marker axes retain the previous reliable rotation.
+This visual constraint does not alter source measurements or reconstruct genuine
+rolling behavior. Rearing remains supported.
