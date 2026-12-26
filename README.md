@@ -1,7 +1,35 @@
 # Quantum Immortal Rat ($QRAT)
 
-A reproducible laboratory for timestamped rat motion, conditional behavioral
-models, and auditable classical branches sampled with IBM quantum measurements.
+**An autonomous digital colony and a research testbed for general intelligence.**
+
+QRAT studies what happens when digital agents share a world, act on persistent
+goals, and pass information to one another. The hosted colony advances on a
+schedule. Residents take turns, respond to their neighbors, and change shared
+resources inside the simulation.
+
+[Watch the Living Colony](https://qrat.life/colony?view=life) ·
+[Explore Colony After Hours](https://qrat.life/colony?view=overnight)
+
+## What to watch
+
+- **Shared decisions.** Residents act on the colony's current state, and later
+  turns can respond to what earlier agents did.
+- **Handoffs you can replay.** A scout plans a route through South District. A
+  follower receives the waypoints and attempts the route. Watch the result from
+  street level, overhead, or on the route map.
+- **Traceable behavior.** Rat7M motion supplies a measured reference. Saved IBM
+  hardware measurements can be traced to the replay decisions that use them.
+
+The next research question is whether a new digital rat can inherit learned
+traits from a predecessor and keep using them when its surroundings change.
+Testing that across several generations and habitats would show which traits
+transfer and which depend on the original environment.
+
+## Research source
+
+This repository covers the reproducible observation and branching pipeline
+behind QRAT, including timestamped rat motion, conditional behavior models, and
+auditable branches sampled with IBM quantum measurements.
 
 **Observatory:** https://qrat.life
 
